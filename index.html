@@ -1,0 +1,1729 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sanho Medico — Korean Aesthetic B2B</title>
+<style>
+/*
+  Three possible physical forms for Sanho Medico:
+  1. A dermatologist's aluminum equipment tray with stainless forceps and amber glass ampoules (cold silver).
+  2. A luxury Seoul Gangnam clinic print lookbook / specification folio on warm alabaster stock with slate ink and bronze rules (chosen — matches both Korean cosmetic professionalism and B2B buyer trust).
+  3. A botanical pharmacy apothecary drawer cabinet in dark walnut (too rustic for RF devices).
+
+  Ground: warm alabaster (#FAF8F4), ink: deep clinic slate (#13232F), accent: muted champagne bronze (#8C6B43), hairlines (#E4DDD2).
+  Layout: full-bleed lookbook header, hairline-separated editorial product folio, wide grid on desktop/tablet, comfortable phone-first vertical reading.
+*/
+:root {
+  --bg: #FAF7F4;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EEE9;
+  --ink: #22201E;
+  --ink-soft: #5E5955;
+  --accent: #B07262;
+  --accent-deep: #8F5648;
+  --line: #E6DDD6;
+  --badge-safe: #1F5B4A;
+  --badge-safe-bg: #E7F2EE;
+  --badge-check: #7A4B1A;
+  --badge-check-bg: #F8EFE3;
+  --shadow: 0 10px 30px rgba(34, 32, 30, 0.06);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161413;
+    --surface: #1F1C1A;
+    --surface-alt: #272321;
+    --ink: #F2ECE7;
+    --ink-soft: #BCB3AC;
+    --accent: #D29788;
+    --accent-deep: #E2B3A7;
+    --line: #36302D;
+    --badge-safe: #98D7C2;
+    --badge-safe-bg: #17332B;
+    --badge-check: #F0C48D;
+    --badge-check-bg: #352717;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand img {
+  width: 40px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.brand-name {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-alt);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  min-height: 34px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Container */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Hero */
+.hero {
+  padding: 28px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .hero { padding: 48px 0 56px; }
+  .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 44px; }
+}
+.hero-title {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(28px, 5.4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+  max-width: 54ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.hero-visual {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 3;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.meta-val {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+}
+.meta-lbl {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Sections */
+.section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+.section:last-of-type { border-bottom: 0; }
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.section-title {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  margin: 0;
+  font-weight: 500;
+}
+.section-desc {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 64ch;
+}
+
+/* Filter strip */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 15px;
+  min-height: 44px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 680px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 980px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.card:active { transform: scale(0.99); }
+.card-img {
+  aspect-ratio: 4 / 3;
+  background: #F4F2EE;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-img.contain img {
+  object-fit: contain;
+  padding: 10px;
+  background: #fff;
+}
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.badge-safe { background: var(--badge-safe-bg); color: var(--badge-safe); }
+.badge-check { background: var(--badge-check-bg); color: var(--badge-check); }
+.card-title {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.card-spec {
+  font-size: 13px;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+.card-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  flex: 1;
+}
+.card-note {
+  font-size: 12.5px;
+  color: var(--badge-check);
+  background: var(--badge-check-bg);
+  padding: 8px 10px;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+.card-cta {
+  margin-top: 6px;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Support / Docs */
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .doc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.doc-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.doc-num {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.doc-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.doc-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Company & Inquiry */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 820px) {
+  .split { grid-template-columns: 0.9fr 1.1fr; gap: 36px; }
+}
+.info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.info-k { color: var(--ink-soft); flex-shrink: 0; }
+.info-v { text-align: right; font-weight: 500; word-break: break-word; }
+
+.inquiry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.field {
+  margin-bottom: 14px;
+}
+.field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.toast {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--badge-safe);
+  min-height: 20px;
+}
+
+/* Footer */
+footer {
+  padding: 26px 0 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.hidden { display: none !important; }
+
+  /* Video gallery */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .video-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(176, 114, 98, 0.12);
+  }
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 9 / 14;
+    background: #1d1a19;
+    overflow: hidden;
+  }
+  .video-thumb img, .video-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(20, 16, 15, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .video-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .video-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .video-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .video-link {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .card { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(176, 114, 98, 0.10); }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .card-detail-btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .card-detail-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Full Detail Page Overlay */
+  .detail-page {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 200;
+    overflow-y: auto;
+    display: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .detail-page.open { display: block; }
+  .detail-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(251, 248, 246, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 18px;
+  }
+  .detail-topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .detail-back {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .detail-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .detail-media {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .detail-media img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    background: #fff;
+    display: block;
+    padding: 16px;
+  }
+  .detail-video-box {
+    margin-top: 16px;
+    background: #1d1a19;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .detail-video-box img, .detail-video-box video {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  .detail-video-cap {
+    background: #fff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    gap: 10px;
+  }
+  .detail-video-cap a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .detail-title {
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 10px 0 6px;
+  }
+  .detail-spec {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .detail-summary {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .detail-block {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .detail-block h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  .detail-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .detail-list li { margin-bottom: 5px; }
+  .detail-note {
+    background: #f9efec;
+    border-left: 3px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #5a3c34;
+    margin-bottom: 18px;
+  }
+  .detail-cta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 880px) {
+    .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-title { font-size: 22px; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img src="img/logo.png" alt="Sanho Medico">
+      <span class="brand-name">Sanho Medico</span>
+    </a>
+    <nav class="lang-switch" aria-label="Language">
+      <button class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      <button class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-title" data-i18n="heroTitle">Korean Aesthetic Devices &amp; Skincare Total Solution</h1>
+        <p class="hero-sub" data-i18n="heroSub">Sanho Medico supplies professional RF equipment, laser carbon peel creams, RF conductive creams, and topical ampoules from Paju, South Korea to distributors and clinics worldwide.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products" data-i18n="ctaCatalog">View Products</a>
+          <a class="btn btn-ghost" href="#inquiry" data-i18n="ctaInquiry">B2B Inquiry</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <div class="meta-val">2011</div>
+            <div class="meta-lbl" data-i18n="metaEst">Established in Korea</div>
+          </div>
+          <div>
+            <div class="meta-val">13 Lines</div>
+            <div class="meta-lbl" data-i18n="metaLines">Core B2B Portfolio</div>
+          </div>
+          <div>
+            <div class="meta-val">B2B</div>
+            <div class="meta-lbl" data-i18n="metaExport">Global Export Only</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="img/rf-hero.jpg" alt="Korean aesthetic radiofrequency cabin care">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="prodTitle">Export Product Lines</h2>
+        <p class="section-desc" data-i18n="prodDesc">Select a category below. Final specifications, packing details, and regulatory documents are provided upon B2B inquiry based on your destination market.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Product category filter">
+        <button class="chip" data-filter="all" aria-pressed="true" data-i18n="fltAll">All</button>
+        <button class="chip" data-filter="cream" aria-pressed="false" data-i18n="fltCream">Professional Creams</button>
+        <button class="chip" data-filter="skincare" aria-pressed="false" data-i18n="fltSkincare">Matrigen Care</button>
+        <button class="chip" data-filter="ampoule" aria-pressed="false" data-i18n="fltAmpoule">Ampoules</button>
+        <button class="chip" data-filter="device" aria-pressed="false" data-i18n="fltDevice">RF Device</button>
+      </div>
+
+      <div class="product-grid">
+        <article class="card" data-detail="matrigen-rf" data-cat="cream">
+          <div class="card-img contain">
+            <img src="img/matrigen.jpg" alt="Matrigen Thermo Maximo R.F. Creme 800ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeCore">Core Export Line</span>
+            <h3 class="card-title">Matrigen Thermo Maximo R.F. Creme</h3>
+            <div class="card-spec">800 ml · Professional RF Base</div>
+            <p class="card-text" data-i18n="pMatrigen">Topical conductive and massage cream formulated for professional facial and body radiofrequency (RF) sessions, supporting smooth handpiece glide.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="matrigen-rf" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen Thermo Maximo R.F. Creme (800ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="carbon-peel" data-cat="cream">
+          <div class="card-img contain">
+            <img src="img/carbon.jpg" alt="Cell line PRO CARBON Remover Cream 80ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeCore">Core Export Line</span>
+            <h3 class="card-title">Cell line PRO CARBON Remover Cream</h3>
+            <div class="card-spec">80 ml · Nd:YAG Carbon Peel Base</div>
+            <p class="card-text" data-i18n="pCarbon">Charcoal and bentonite clay carbon base cream designed for aesthetic carbon peel (Hollywood Peel) protocols performed with Nd:YAG lasers.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="carbon-peel" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Cell line PRO CARBON Remover Cream (80ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="venustem" data-cat="ampoule">
+          <div class="card-img contain">
+            <img src="img/venustem.jpg" alt="Venustem Cell Elixir Ampoule 6ml x 5 vials">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgePlant">Plant-Origin Formula</span>
+            <h3 class="card-title">Venustem Cell Elixir Ampoule</h3>
+            <div class="card-spec">6 ml × 5 vials / box</div>
+            <p class="card-text" data-i18n="pVenustem">Topical cosmetic ampoule featuring plant callus culture extracts (green tea, ginseng, damask rose) and aloe leaf juice. No human-derived ingredients.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="venustem" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Venustem Cell Elixir Ampoule (6ml × 5)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="baron-rf" data-cat="device">
+          <div class="card-img contain">
+            <img src="img/baron-hr250.jpg" alt="BARON CET RF Machine HR-S250">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeDevice">Aesthetic Equipment</span>
+            <h3 class="card-title">BARON CET RF Machine (HR-S250)</h3>
+            <div class="card-spec">400×340×125 mm · H 970 mm (stand) · 14.4 kg</div>
+            <p class="card-text" data-i18n="pBaron">Korean HR Meditech capacitive (CET) RF system with return plate, interchangeable ceramic heads, and anti-spark design for professional aesthetic care. Check local import classification before ordering.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="baron-rf" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="BARON CET RF Machine (HR-S250)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="vital-ampoule" data-cat="ampoule">
+          <div class="card-img contain">
+            <img src="img/vital.jpg" alt="SANHO MEDICO Vital Stem Cell Repair Ampoule 30ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-check" data-i18n="badgeRegCheck">Market Regulation Check</span>
+            <h3 class="card-title">SANHO MEDICO Vital Stem Cell Repair Ampoule</h3>
+            <div class="card-spec">30 ml · Peptides &amp; Conditioned Media</div>
+            <p class="card-text" data-i18n="pVital">Topical functional cosmetic ampoule containing niacinamide, adenosine, 5-peptide complex, hyaluronic acid, and conditioned media.</p>
+            <div class="card-note" data-i18n="pVitalNote">Local importer verification required: restricted under EU, ASEAN, and selected LATAM cosmetic regulations.</div>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="vital-ampoule" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="SANHO MEDICO Vital Stem Cell Repair Ampoule (30ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-sun" data-cat="skincare">
+          <div class="card-img contain">
+            <img src="img/matrigen-sun.jpg" alt="Matrigen Tone Up Liquid Sun Cream 40ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen Tone Up Liquid Sun Cream</h3>
+            <div class="card-spec">40 ml · SPF50+ PA++++</div>
+            <p class="card-text" data-i18n="pMatSun">Lightweight liquid sunscreen giving a natural radiant tone-up finish with non-sticky hydration for all skin types.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-sun" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen Tone Up Liquid Sun Cream (40ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-soothing" data-cat="skincare">
+          <div class="card-img contain">
+            <img src="img/matrigen-soothing.jpg" alt="Matrigen Lissom Soothing Gel 200ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen Lissom Soothing Gel</h3>
+            <div class="card-spec">200 ml · Guaiazulene &amp; Centella</div>
+            <p class="card-text" data-i18n="pMatSoothing">Refreshing soothing gel with guaiazulene, centella asiatica, honey extract, and sodium hyaluronate to calm and hydrate dry or sensitive skin.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-soothing" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen Lissom Soothing Gel (200ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-tinted" data-cat="skincare">
+          <div class="card-img contain">
+            <img src="img/matrigen-tinted.jpg" alt="Matrigen Tinted Balm 50ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen Tinted Balm</h3>
+            <div class="card-spec">50 ml · Post-Care BB Cream</div>
+            <p class="card-text" data-i18n="pMatTinted">Moisturizing tinted BB balm designed to lightly even skin tone and comfort skin after aesthetic care or as daily finish.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-tinted" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen Tinted Balm (50ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-lipo-pack" data-cat="skincare">
+          <div class="card-img contain">
+            <img src="img/matrigen-lipoexo-pack.jpg" alt="Matrigen LipoExosome Excellent Pack 80g">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen LipoExosome Excellent Pack</h3>
+            <div class="card-spec">80 g · Peel-Off Glow Mask</div>
+            <p class="card-text" data-i18n="pMatLipoPack">Upgraded 80 g peel-off membrane pack with silk water, edelweiss callus extract, panthenol, and ceramide NP to support hydration and smooth glow.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-lipo-pack" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen LipoExosome Excellent Pack (80g)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-ss-pack" data-cat="skincare">
+          <div class="card-img contain">
+            <img src="img/matrigen-ss-collagen.jpg" alt="Matrigen SS Collagen Reverse Volume Pack 60g">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen SS Collagen Reverse Volume Pack</h3>
+            <div class="card-spec">60 g · Peel-Off Wrapping Pack</div>
+            <p class="card-text" data-i18n="pMatSSPack">Original collagen reverse-film peel-off pack designed to leave skin looking plump, glossy, and deeply moisturized.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-ss-pack" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen SS Collagen Reverse Volume Pack (60g)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-enigma" data-cat="skincare">
+          <div class="card-img">
+            <img src="img/matrigen-enigma.jpg" alt="Matrigen Enigma All Cleanser 150ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen Enigma All Cleanser</h3>
+            <div class="card-spec">150 ml · Power Shape Gel Pump</div>
+            <p class="card-text" data-i18n="pMatEnigma">All-in-one gel pump cleanser designed for clean, refreshing pre-treatment and daily cleansing without stripping moisture.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-enigma" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen Enigma All Cleanser (150ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-nmn-foam" data-cat="skincare">
+          <div class="card-img">
+            <img src="img/matrigen-nmn-foam.jpg" alt="Matrigen NMN Beta Cleansing Foam 200ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen NMN Beta Cleansing Foam</h3>
+            <div class="card-spec">200 ml · Moisturizing &amp; Calming</div>
+            <p class="card-text" data-i18n="pMatNMNFoam">Gentle foaming cleanser delivering a clean finish while keeping skin hydrated and comfortable for daily skincare routines.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-nmn-foam" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen NMN Beta Cleansing Foam (200ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-detail="mat-mist" data-cat="skincare">
+          <div class="card-img">
+            <img src="img/matrigen-mist.jpg" alt="Matrigen LipoExosome Milkyway Mist 80ml">
+          </div>
+          <div class="card-body">
+            <span class="badge badge-safe" data-i18n="badgeMatrigen">Matrigen Line</span>
+            <h3 class="card-title">Matrigen LipoExosome Milkyway Mist</h3>
+            <div class="card-spec">80 ml / 2.70 fl.oz · Fine Spray Mist</div>
+            <p class="card-text" data-i18n="pMatMist">Fine-spray milky mist designed for quick hydration and radiant skin finish before or after professional skincare sessions.</p>
+            <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="mat-mist" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="Matrigen LipoExosome Milkyway Mist (80ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="videos" style="background: #f7f1ed;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="vidTitle">Demo Videos &amp; Usage Protocols</h2>
+        <p class="section-desc" data-i18n="vidDesc">Tap any video card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card" data-detail="matrigen-rf">
+          <div class="video-thumb">
+            <video src="video/matrigen-rf.mp4" poster="img/matrigen.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Matrigen Thermo Maximo R.F. Creme demo video"></video>
+            <span class="video-badge">REEL · RF</span>
+          </div>
+          <div class="video-body">
+            <div class="video-title">Matrigen Thermo Maximo R.F. Creme</div>
+            <div class="video-sub" data-i18n="vSubMat">800 ml · RF &amp; massage base cream protocol</div>
+            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/DhbjZD2AVJD/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+          </div>
+        </article>
+        <article class="video-card" data-detail="carbon-peel">
+          <div class="video-thumb">
+            <video src="video/carbon-peel.mp4" poster="img/carbon.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Cell line PRO CARBON Remover Cream demo video"></video>
+            <span class="video-badge">REEL · LASER</span>
+          </div>
+          <div class="video-body">
+            <div class="video-title">Cell line PRO CARBON Remover Cream</div>
+            <div class="video-sub" data-i18n="vSubCar">80 ml · Nd:YAG carbon peel base protocol</div>
+            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/Dhbl_Wbg8ec/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+          </div>
+        </article>
+        <article class="video-card" data-detail="venustem">
+          <div class="video-thumb">
+            <video src="video/venustem.mp4" poster="img/venustem.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Venustem Cell Elixir Ampoule demo video"></video>
+            <span class="video-badge">REEL · PLANT</span>
+          </div>
+          <div class="video-body">
+            <div class="video-title">Venustem Cell Elixir Ampoule</div>
+            <div class="video-sub" data-i18n="vSubVen">6 ml × 5 · Plant callus culture ampoule</div>
+            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/Dhbx_E3g4BW/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+          </div>
+        </article>
+        <article class="video-card" data-detail="vital-ampoule">
+          <div class="video-thumb">
+            <video src="video/vital-ampoule.mp4" poster="img/vital.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="SANHO MEDICO Vital Stem Cell Repair Ampoule demo video"></video>
+            <span class="video-badge">REEL · AMPOULE</span>
+          </div>
+          <div class="video-body">
+            <div class="video-title">Vital Stem Cell Repair Ampoule</div>
+            <div class="video-sub" data-i18n="vSubVit">30 ml · 5-peptide &amp; conditioned media guide</div>
+            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/DhbyaaLAuOJ/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="supTitle">Export Support for B2B Partners</h2>
+        <p class="section-desc" data-i18n="supDesc">We prepare essential export documentation so local importers and distributors can smoothly verify product registration and customs clearance requirements.</p>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-box">
+          <div class="doc-num">01</div>
+          <h3 class="doc-title" data-i18n="d1Title">Commercial Documents</h3>
+          <p class="doc-text" data-i18n="d1Text">Commercial Invoice, Packing List, HS Code guidance, and Certificate of Origin coordination for container or air shipments.</p>
+        </div>
+        <div class="doc-box">
+          <div class="doc-num">02</div>
+          <h3 class="doc-title" data-i18n="d2Title">Ingredient &amp; Spec Files</h3>
+          <p class="doc-text" data-i18n="d2Text">Full INCI ingredient lists, product specification sheets, and SDS/technical documents in English or Spanish upon request.</p>
+        </div>
+        <div class="doc-box">
+          <div class="doc-num">03</div>
+          <h3 class="doc-title" data-i18n="d3Title">Distributor Terms</h3>
+          <p class="doc-text" data-i18n="d3Text">Quotations and order quantities are tailored per destination market and product mix. We supply B2B orders only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inquiry">
+    <div class="wrap split">
+      <div>
+        <h2 class="section-title" data-i18n="coTitle">Company Profile</h2>
+        <p class="section-desc" style="margin: 8px 0 18px;" data-i18n="coDesc">Direct export desk in Paju, Gyeonggi-do, Republic of Korea.</p>
+        <ul class="info-list">
+          <li><span class="info-k" data-i18n="kName">Company</span><span class="info-v">Sanho Medico (산호메디코)</span></li>
+          <li><span class="info-k" data-i18n="kRep">Representative</span><span class="info-v">Jinwhan Moon</span></li>
+          <li><span class="info-k" data-i18n="kEst">Established</span><span class="info-v">April 1, 2011</span></li>
+          <li><span class="info-k" data-i18n="kAddr">Location</span><span class="info-v">Paju, Gyeonggi-do, Republic of Korea</span></li>
+          <li><span class="info-k" data-i18n="kEmail">Export Email</span><span class="info-v">sales.sanho@outlook.kr</span></li>
+        </ul>
+      </div>
+
+      <div class="inquiry-card">
+        <h3 class="section-title" style="font-size: 22px; margin-bottom: 6px;" data-i18n="inqTitle">B2B Export Inquiry</h3>
+        <p class="section-desc" style="font-size: 14px; margin-bottom: 16px;" data-i18n="inqDesc">Build your email inquiry below and send directly to our export desk.</p>
+
+        <div class="field">
+          <label for="inqProduct" data-i18n="lblProduct">Product of Interest</label>
+          <select id="inqProduct">
+            <option value="Full B2B Portfolio">Full B2B Portfolio (RF &amp; Skincare Total Solution)</option>
+            <option value="Matrigen Thermo Maximo R.F. Creme (800ml)">Matrigen Thermo Maximo R.F. Creme (800ml)</option>
+            <option value="Cell line PRO CARBON Remover Cream (80ml)">Cell line PRO CARBON Remover Cream (80ml)</option>
+            <option value="Venustem Cell Elixir Ampoule (6ml × 5)">Venustem Cell Elixir Ampoule (6ml × 5)</option>
+            <option value="BARON CET RF Machine (HR-S250)">BARON CET RF Machine (HR-S250)</option>
+            <option value="SANHO MEDICO Vital Stem Cell Repair Ampoule (30ml)">SANHO MEDICO Vital Stem Cell Repair Ampoule (30ml)</option>
+            <option value="Matrigen Tone Up Liquid Sun Cream (40ml)">Matrigen Tone Up Liquid Sun Cream (40ml)</option>
+            <option value="Matrigen Lissom Soothing Gel (200ml)">Matrigen Lissom Soothing Gel (200ml)</option>
+            <option value="Matrigen Tinted Balm (50ml)">Matrigen Tinted Balm (50ml)</option>
+            <option value="Matrigen LipoExosome Excellent Pack (80g)">Matrigen LipoExosome Excellent Pack (80g)</option>
+            <option value="Matrigen SS Collagen Reverse Volume Pack (60g)">Matrigen SS Collagen Reverse Volume Pack (60g)</option>
+            <option value="Matrigen Enigma All Cleanser (150ml)">Matrigen Enigma All Cleanser (150ml)</option>
+            <option value="Matrigen NMN Beta Cleansing Foam (200ml)">Matrigen NMN Beta Cleansing Foam (200ml)</option>
+            <option value="Matrigen LipoExosome Milkyway Mist (80ml)">Matrigen LipoExosome Milkyway Mist (80ml)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inqCompany" data-i18n="lblCompany">Company &amp; Country</label>
+          <input id="inqCompany" type="text" placeholder="e.g. Clinic / Distributor name, Country">
+        </div>
+        <div class="field">
+          <label for="inqMsg" data-i18n="lblMsg">Message (optional)</label>
+          <textarea id="inqMsg" placeholder="Estimated order volume, regulatory questions, or catalog request"></textarea>
+        </div>
+        <div class="field">
+          <label for="inqPreview" data-i18n="lblPreview">Ready-to-Send Inquiry Text</label>
+          <textarea id="inqPreview" readonly style="min-height: 120px; font-size: 13.5px; background: var(--surface-alt);"></textarea>
+        </div>
+        <div class="form-actions">
+          <a id="mailtoBtn" class="btn btn-primary" href="mailto:sales.sanho@outlook.kr" data-i18n="btnSendEmail">Open Email App</a>
+          <button id="selectBtn" type="button" class="btn btn-ghost" data-i18n="btnSelect">Select Inquiry Text</button>
+          <a class="btn btn-ghost" href="https://sanhomedico.tradekorea.com/company.do" target="_blank" rel="noopener">TradeKorea</a>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://sanhomedico.tradekorea.com/company.do" target="_blank" rel="noopener">TradeKorea</a>
+      <a href="https://sanhomedico.blogspot.com" target="_blank" rel="noopener">Product Guide Blog</a>
+      <a href="https://www.instagram.com/sanhomedico/" target="_blank" rel="noopener">Instagram @sanhomedico</a>
+    </div>
+    <p class="legal-note" data-i18n="legalNote">All products are for professional aesthetic cosmetic care only, not medical treatment. Local import compliance is the responsibility of the importing partner.</p>
+    <p class="legal-note" style="margin-top: 4px;">© 2026 Sanho Medico. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    heroTitle: "Korean Aesthetic Devices & Skincare Total Solution",
+    heroSub: "Sanho Medico supplies professional RF equipment, laser carbon peel creams, RF conductive creams, and topical ampoules from Paju, South Korea to distributors and clinics worldwide.",
+    ctaCatalog: "View Products",
+    ctaInquiry: "B2B Inquiry",
+    metaEst: "Established in Korea",
+    metaLines: "Core B2B Portfolio",
+    metaExport: "Global Export Only",
+    prodTitle: "Export Product Lines",
+    prodDesc: "Select a category below. Final specifications, packing details, and regulatory documents are provided upon B2B inquiry based on your destination market.",
+    fltAll: "All",
+    fltCream: "Professional Creams",
+    fltSkincare: "Matrigen Care",
+    fltAmpoule: "Ampoules",
+    fltDevice: "RF Device",
+    badgeCore: "Core Export Line",
+    badgePlant: "Plant-Origin Formula",
+    badgeDevice: "Aesthetic Equipment",
+    badgeRegCheck: "Market Regulation Check",
+    badgeMatrigen: "Matrigen Line",
+    pMatrigen: "Topical conductive and massage cream formulated for professional facial and body radiofrequency (RF) sessions, supporting smooth handpiece glide.",
+    pCarbon: "Charcoal and bentonite clay carbon base cream designed for aesthetic carbon peel (Hollywood Peel) protocols performed with Nd:YAG lasers.",
+    pVenustem: "Topical cosmetic ampoule featuring plant callus culture extracts (green tea, ginseng, damask rose) and aloe leaf juice. No human-derived ingredients.",
+    pBaron: "Korean HR Meditech capacitive (CET) RF system with return plate, interchangeable ceramic heads, and anti-spark design for professional aesthetic care. Check local import classification before ordering.",
+    pVital: "Topical functional cosmetic ampoule containing niacinamide, adenosine, 5-peptide complex, hyaluronic acid, and conditioned media.",
+    pVitalNote: "Local importer verification required: restricted under EU, ASEAN, and selected LATAM cosmetic regulations.",
+    pMatSun: "Lightweight liquid sunscreen giving a natural radiant tone-up finish with non-sticky hydration for all skin types.",
+    pMatSoothing: "Refreshing soothing gel with guaiazulene, centella asiatica, honey extract, and sodium hyaluronate to calm and hydrate dry or sensitive skin.",
+    pMatTinted: "Moisturizing tinted BB balm designed to lightly even skin tone and comfort skin after aesthetic care or as daily finish.",
+    pMatLipoPack: "Upgraded 80 g peel-off membrane pack with silk water, edelweiss callus extract, panthenol, and ceramide NP to support hydration and smooth glow.",
+    pMatSSPack: "Original collagen reverse-film peel-off pack designed to leave skin looking plump, glossy, and deeply moisturized.",
+    pMatEnigma: "All-in-one gel pump cleanser designed for clean, refreshing pre-treatment and daily cleansing without stripping moisture.",
+    pMatNMNFoam: "Gentle foaming cleanser delivering a clean finish while keeping skin hydrated and comfortable for daily skincare routines.",
+    pMatMist: "Fine-spray milky mist designed for quick hydration and radiant skin finish before or after professional skincare sessions.",
+    btnInquireItem: "Inquire B2B",
+    btnDetails: "Details",
+    vidTitle: "Demo Videos & Usage Protocols",
+    vidDesc: "Tap any video card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.",
+    vSubMat: "800 ml · RF & massage base cream protocol",
+    vSubCar: "80 ml · Nd:YAG carbon peel base protocol",
+    vSubVen: "6 ml × 5 · Plant callus culture ampoule",
+    vSubVit: "30 ml · 5-peptide & conditioned media guide",
+    supTitle: "Export Support for B2B Partners",
+    supDesc: "We prepare essential export documentation so local importers and distributors can smoothly verify product registration and customs clearance requirements.",
+    d1Title: "Commercial Documents",
+    d1Text: "Commercial Invoice, Packing List, HS Code guidance, and Certificate of Origin coordination for container or air shipments.",
+    d2Title: "Ingredient & Spec Files",
+    d2Text: "Full INCI ingredient lists, product specification sheets, and SDS/technical documents in English or Spanish upon request.",
+    d3Title: "Distributor Terms",
+    d3Text: "Quotations and order quantities are tailored per destination market and product mix. We supply B2B orders only.",
+    coTitle: "Company Profile",
+    coDesc: "Direct export desk in Paju, Gyeonggi-do, Republic of Korea.",
+    kName: "Company",
+    kRep: "Representative",
+    kEst: "Established",
+    kAddr: "Location",
+    kEmail: "Export Email",
+    inqTitle: "B2B Export Inquiry",
+    inqDesc: "Build your email inquiry below and send directly to our export desk.",
+    lblProduct: "Product of Interest",
+    lblCompany: "Company & Country",
+    lblMsg: "Message (optional)",
+    btnSendEmail: "Open Email App",
+    lblPreview: "Ready-to-Send Inquiry Text (long-press to copy)",
+    btnSelect: "Select All Text",
+    copied: "Selected! Copy and send to sales.sanho@outlook.kr",
+    legalNote: "All products are for professional aesthetic cosmetic care only, not medical treatment. Local import compliance is the responsibility of the importing partner."
+  },
+  es: {
+    heroTitle: "Aparatología Estética Coreana y Skincare Total Solution",
+    heroSub: "Sanho Medico exporta equipos de radiofrecuencia CET, crema base para carbon peel con láser Nd:YAG, cremas conductoras RF y ampollas cosméticas desde Paju, Corea del Sur.",
+    ctaCatalog: "Ver Productos",
+    ctaInquiry: "Consulta B2B",
+    metaEst: "Fundada en Corea",
+    metaLines: "Líneas Principales B2B",
+    metaExport: "Solo Exportación B2B",
+    prodTitle: "Líneas de Exportación",
+    prodDesc: "Seleccione una categoría. Las fichas técnicas, detalles de empaque y documentos regulatorios se envían según el país de destino.",
+    fltAll: "Todo",
+    fltCream: "Cremas de Cabina",
+    fltSkincare: "Línea Matrigen",
+    fltAmpoule: "Ampollas",
+    fltDevice: "Equipo RF",
+    badgeCore: "Línea Principal B2B",
+    badgePlant: "Origen Vegetal",
+    badgeDevice: "Equipo Estético",
+    badgeRegCheck: "Verificar Regulación Local",
+    badgeMatrigen: "Línea Matrigen",
+    pMatrigen: "Crema conductiva y de masaje profesional de uso tópico para protocolos faciales y corporales con radiofrecuencia (RF).",
+    pCarbon: "Crema base de carbón y arcilla bentonita para protocolos estéticos tipo carbon peel (Hollywood Peel) realizados con láser Nd:YAG.",
+    pVenustem: "Ampolla cosmética tópica con extracto de cultivo de callo vegetal (té verde, ginseng, rosa damascena) y aloe vera. Sin ingredientes de origen humano.",
+    pBaron: "Equipo coreano de radiofrecuencia capacitiva (CET) de HR Meditech (400×340×125 mm, 970 mm con pedestal, 14.4 kg), con placa de retorno, cabezales cerámicos intercambiables y diseño antichispa. Verifique la clasificación regulatoria en su país.",
+    pVital: "Ampolla cosmética funcional tópica con niacinamida, adenosina, complejo de 5 péptidos, ácido hialurónico y medio condicionado.",
+    pVitalNote: "Requiere verificación del importador local: restringida bajo regulaciones cosméticas de la UE, ASEAN y ciertos países de LATAM.",
+    pMatSun: "Protector solar líquido ligero (SPF50+ PA++++) con efecto iluminador natural y acabado hidratante sin sensación pegajosa.",
+    pMatSoothing: "Gel calmante con guaiazuleno, centella asiática, miel y hialuronato de sodio para hidratar y calmar piel seca o sensible.",
+    pMatTinted: "Bálsamo BB con color hidratante para unificar el tono suavemente después de cuidados estéticos o como acabado diario.",
+    pMatLipoPack: "Mascarilla peel-off mejorada (80 g) con agua de seda, extracto de callo de edelweiss, pantenol y ceramida NP para brillo e hidratación.",
+    pMatSSPack: "Mascarilla peel-off de película inversa de colágeno (60 g) diseñada para un acabado luminoso e hidratado.",
+    pMatEnigma: "Gel limpiador todo en uno con dosificador para una limpieza refrescante previa al protocolo o de uso diario.",
+    pMatNMNFoam: "Espuma limpiadora suave (200 ml) que deja la piel limpia, fresca e hidratada sin sensación tirante.",
+    pMatMist: "Bruma lechosa de rocío fino para hidratación rápida y acabado luminoso antes o después de la rutina estética.",
+    btnInquireItem: "Info B2B",
+    btnDetails: "Ver Detalles",
+    vidTitle: "Videos Demo y Protocolos de Uso",
+    vidDesc: "Toque cualquier video para abrir la página de detalle con ingredientes, modo de uso y notas regulatorias.",
+    vSubMat: "800 ml · Protocolo de crema base RF",
+    vSubCar: "80 ml · Protocolo base láser Nd:YAG",
+    vSubVen: "6 ml × 5 · Ampolla de cultivo vegetal",
+    vSubVit: "30 ml · Guía de 5 péptidos y medio condicionado",
+    supTitle: "Soporte de Exportación B2B",
+    supDesc: "Preparamos la documentación comercial y técnica esencial para facilitar la revisión regulatoria e importación en su país.",
+    d1Title: "Documentos Comerciales",
+    d1Text: "Factura comercial, packing list, referencia de código HS y coordinación de certificado de origen para envíos aéreos o marítimos.",
+    d2Title: "INCI y Fichas Técnicas",
+    d2Text: "Listado completo INCI, hojas de especificaciones y documentos técnicos/SDS en inglés o español bajo solicitud.",
+    d3Title: "Condiciones de Distribución",
+    d3Text: "Cotizaciones y cantidades mínimas adaptadas al mercado de destino y surtido. Suministro exclusivo B2B.",
+    coTitle: "Perfil de la Empresa",
+    coDesc: "Oficina directa de exportación en Paju, Gyeonggi-do, Corea del Sur.",
+    kName: "Empresa",
+    kRep: "Representante",
+    kEst: "Fundación",
+    kAddr: "Ubicación",
+    kEmail: "Correo Exportación",
+    inqTitle: "Consulta de Exportación B2B",
+    inqDesc: "Prepare su consulta y envíela directamente a nuestro correo comercial.",
+    lblProduct: "Producto de Interés",
+    lblCompany: "Empresa y País",
+    lblMsg: "Mensaje (opcional)",
+    btnSendEmail: "Abrir Correo",
+    lblPreview: "Texto listo para enviar (mantenga pulsado para copiar)",
+    btnSelect: "Seleccionar texto",
+    copied: "¡Seleccionado! Copie y envíe a sales.sanho@outlook.kr",
+    legalNote: "Todos los productos son para cuidado cosmético estético profesional únicamente, no para tratamiento médico. El cumplimiento regulatorio local corresponde al importador."
+  },
+  ko: {
+    heroTitle: "한국 에스테틱 미용기기 · Skincare Total Solution",
+    heroSub: "산호메디코는 경기도 파주에서 전 세계 바이어와 클리닉에 CET 고주파 기기, Nd:YAG 레이저 카본 필링 크림, 고주파 크림, 전문가용 앰플을 공급합니다.",
+    ctaCatalog: "제품 라인 보기",
+    ctaInquiry: "B2B 수출 문의",
+    metaEst: "2011년 설립",
+    metaLines: "주력 수출 라인업",
+    metaExport: "글로벌 B2B 전문",
+    prodTitle: "수출 주력 제품",
+    prodDesc: "카테고리를 선택해 살펴보세요. 최종 규격, 포장 정보, 수출 서류는 국가별 규제 확인 후 B2B 문의로 안내해 드립니다.",
+    fltAll: "전체",
+    fltCream: "캐빈 크림",
+    fltSkincare: "메트리젠 라인",
+    fltAmpoule: "앰플",
+    fltDevice: "RF 기기",
+    badgeCore: "주력 수출 품목",
+    badgePlant: "식물 유래 성분",
+    badgeDevice: "미용기기",
+    badgeRegCheck: "수입국 규제 확인 필수",
+    badgeMatrigen: "메트리젠 라인",
+    pMatrigen: "얼굴·바디 고주파(RF) 관리 시 부드러운 핸드피스 슬라이딩을 돕는 전문가용 전도성 마사지 크림입니다.",
+    pCarbon: "Nd:YAG 레이저 카본 필링(할리우드 필) 시술 시 사용하는 숯·벤토나이트 클레이 기반 베이스 크림입니다.",
+    pVenustem: "녹차·인삼·다마스크장미 캘러스 배양 추출물과 알로에베라잎즙을 담은 식물 유래 화장품 앰플입니다. 인체 유래 성분이 없습니다.",
+    pBaron: "HR메디텍 한국산 용량성(CET) 고주파 기기(본체 400×340×125 mm, 거치대 높이 970 mm, 14.4 kg). 플레이트·다중 도자 헤드 구성이며, 국가별 기기 인허가 기준을 사전 확인해 주세요.",
+    pVital: "나이아신아마이드, 아데노신, 5종 펩타이드, 히알루론산, 배양액을 함유한 외용 기능성 화장품 앰플입니다.",
+    pVitalNote: "현지 수입사 규제 확인 필수: EU, ASEAN 및 일부 중남미 국가에서는 화장품 수입이 제한됩니다.",
+    pMatSun: "자연스러운 물광 톤업 효과와 끈적임 없는 촉촉한 마무리감의 리퀴드 선크림(SPF50+ PA++++)입니다.",
+    pMatSoothing: "구아이아줄렌·병풀·꿀 추출물·히알루론산을 담아 건조하고 민감한 피부의 보습·진정에 도움을 주는 수딩 겔입니다.",
+    pMatTinted: "관리 후 피부결을 촉촉하고 자연스럽게 정돈해 주는 틴티드 BB 밤입니다.",
+    pMatLipoPack: "실크워터·에델바이스 캘러스·판테놀·세라마이드 NP를 담은 80g 업그레이드 필오프 팩으로 매끄러운 광채와 보습을 돕습니다.",
+    pMatSSPack: "더블 리버스 필름으로 콜라겐 보습과 물광을 잡아 주는 오리지널 콜라겐 랩핑 필오프 팩입니다.",
+    pMatEnigma: "관리 전·데일리 클렌징에 쓰기 좋은 펌프형 올인원 젤 클렌저입니다.",
+    pMatNMNFoam: "산뜻한 마무리감과 촉촉한 수분감을 남기는 200ml 데일리 클렌징 폼입니다.",
+    pMatMist: "미세한 입자로 수분과 광채를 빠르게 채워 주는 밀키웨이 미스트입니다.",
+    btnInquireItem: "이 제품 문의하기",
+    supTitle: "B2B 파트너 수출 지원",
+    supDesc: "해외 수입사와 유통사가 현지 인허가 및 통관 절차를 검토할 수 있도록 기본 수출·기술 서류를 준비해 드립니다.",
+    d1Title: "무역 서류",
+    d1Text: "상업송장(Invoice), 포장명세서(Packing List), HS 코드 안내, 원산지증명서 발급을 지원합니다.",
+    d2Title: "전성분 · 기술 자료",
+    d2Text: "요청 시 영문·스페인어 INCI 전성분표, 제품 사양서, SDS 등 검토 자료를 제공합니다.",
+    d3Title: "유통사 거래 조건",
+    d3Text: "견적과 발주 수량은 도착 국가와 품목 구성에 따라 개별 안내하며, B2B 거래만 진행합니다.",
+    coTitle: "회사 정보",
+    coDesc: "대한민국 경기도 파주 본사 수출 창구",
+    kName: "상호",
+    kRep: "대표자",
+    kEst: "개업일",
+    kAddr: "지역",
+    kEmail: "수출 이메일",
+    inqTitle: "B2B 수출 문의",
+    inqDesc: "아래 내용을 선택해 바로 이메일 문의를 작성하실 수 있습니다.",
+    lblProduct: "관심 제품",
+    lblCompany: "회사명 · 국가",
+    lblMsg: "문의 내용 (선택)",
+    btnSendEmail: "메일 앱 열기",
+    lblPreview: "바로 보낼 문의 내용 (길게 눌러 복사)",
+    btnSelect: "문의 내용 전체 선택",
+    copied: "선택됐어요! 복사해서 sales.sanho@outlook.kr 로 보내면 됩니다.",
+    legalNote: "모든 제품은 전문 에스테틱 미용 관리용이며 의료 치료 목적이 아닙니다. 수입국 현지 법규 준수 여부는 수입사 책임입니다."
+  }
+};
+
+let currentLang = sessionStorage.getItem("sanho_lang") || "en";
+
+function applyLang(lang) {
+  currentLang = lang;
+  sessionStorage.setItem("sanho_lang", lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  updateMailto();
+}
+
+function buildInquiryText() {
+  const prod = document.getElementById("inqProduct").value;
+  const comp = document.getElementById("inqCompany").value.trim() || "(Company / Country)";
+  const msg = document.getElementById("inqMsg").value.trim();
+  if (currentLang === "es") {
+    return {
+      subject: `Consulta B2B: ${prod} — ${comp}`,
+      body: `Hola Sanho Medico,\n\nEstamos interesados en: ${prod}\nEmpresa / País: ${comp}\n${msg ? "\nDetalles:\n" + msg + "\n" : ""}\nGracias.`
+    };
+  }
+  if (currentLang === "ko") {
+    return {
+      subject: `B2B 수출 문의: ${prod} — ${comp}`,
+      body: `안녕하세요, 산호메디코 수출 담당자님.\n\n관심 제품: ${prod}\n회사명/국가: ${comp}\n${msg ? "\n문의 내용:\n" + msg + "\n" : ""}\n감사합니다.`
+    };
+  }
+  return {
+    subject: `B2B Export Inquiry: ${prod} — ${comp}`,
+    body: `Hello Sanho Medico Team,\n\nWe are interested in: ${prod}\nCompany / Country: ${comp}\n${msg ? "\nDetails:\n" + msg + "\n" : ""}\nBest regards.`
+  };
+}
+
+function updateMailto() {
+  const { subject, body } = buildInquiryText();
+  const preview = document.getElementById("inqPreview");
+  if (preview) {
+    preview.value = `To: sales.sanho@outlook.kr\nSubject: ${subject}\n\n${body}`;
+  }
+  const mailBtn = document.getElementById("mailtoBtn");
+  if (mailBtn) mailBtn.href = `mailto:sales.sanho@outlook.kr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+});
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const f = chip.dataset.filter;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    document.querySelectorAll(".card[data-cat]").forEach(card => {
+      card.classList.toggle("hidden", f !== "all" && card.dataset.cat !== f);
+    });
+  });
+});
+
+document.querySelectorAll(".card-cta").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("inqProduct").value = btn.dataset.inquire;
+    updateMailto();
+    document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+["inqProduct", "inqCompany", "inqMsg"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateMailto);
+  document.getElementById(id).addEventListener("change", updateMailto);
+});
+
+document.getElementById("selectBtn").addEventListener("click", () => {
+  const preview = document.getElementById("inqPreview");
+  preview.focus();
+  preview.select();
+  preview.setSelectionRange(0, preview.value.length);
+  const toast = document.getElementById("toast");
+  toast.textContent = I18N[currentLang].copied;
+  setTimeout(() => { toast.textContent = ""; }, 3500);
+});
+
+applyLang(currentLang);
+</script>
+
+<div class="detail-page" id="detailPage" aria-hidden="true">
+  <div class="detail-topbar">
+    <div class="detail-topbar-inner">
+      <button type="button" class="detail-back" id="detailBackBtn">← Back</button>
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.08em;color:var(--accent);">SANHO MEDICO</span>
+    </div>
+  </div>
+  <div class="detail-wrap" id="detailContent"></div>
+</div>
+
+<script>
+const PRODUCT_DETAILS = {
+  "matrigen-rf": {
+    mp4: "video/matrigen-rf.mp4",
+    inquire: "Matrigen Thermo Maximo R.F. Creme (800ml)",
+    img: "img/matrigen.jpg",
+    gif: "img/matrigen-rf-reel.gif",
+    ig: "https://www.instagram.com/sanhomedico/reel/DhbjZD2AVJD/",
+    badge: { en: "Core B2B Line", es: "Línea Principal", ko: "주력 수출 라인" },
+    title: "Matrigen Thermo Maximo R.F. Creme",
+    spec: "800 ml · Professional RF & Massage Base Cream",
+    summary: {
+      en: "High-capacity conductive RF and massage base cream formulated with honey, pomegranate, and red ginseng extracts for smooth glide and deep hydration during facial and body radiofrequency (RF) sessions.",
+      es: "Crema base conductiva y de masaje de gran capacidad (800 ml) con extractos de miel, granada y ginseng rojo para deslizamiento suave e hidratación en protocolos de radiofrecuencia (RF) facial y corporal.",
+      ko: "꿀·석류·홍삼 추출물과 보습 성분을 담아 고주파(RF) 기기 시술 및 마사지 시 부드러운 슬라이딩감과 보습감을 유지하는 800ml 대용량 베이스 크림입니다."
+    },
+    highlights: {
+      en: ["Manufacturer: MESOPHARM Co., Ltd. (Korea)", "Key extracts: Honey, Pomegranate, Red Ginseng, moisturizing complex", "Manufacturer certifications: ISO 22716, EU CPNP, China NMPA (select lines), US FDA OTC (verify per SKU)", "Ideal pairing: BARON CET RF Machine (HR-S250) and multipolar/monopolar RF devices"],
+      es: ["Fabricante: MESOPHARM Co., Ltd. (Corea)", "Extractos clave: miel, granada, ginseng rojo y complejo hidratante", "Certificaciones del fabricante: ISO 22716, EU CPNP, NMPA China, US FDA OTC (verificar por SKU)", "Complemento ideal: BARON CET RF (HR-S250) y equipos RF profesionales"],
+      ko: ["제조사: (주)메조팜 (MESOPHARM, 대한민국)", "주요 성분: 꿀·석류·홍삼 추출물, 보습 베이스", "제조사 보유 인증: ISO 22716, 유럽 CPNP 등 (품목별 별도 확인)", "추천 조합: BARON CET 고주파 기기(HR-S250) 및 에스테틱 RF 기기"]
+    },
+    protocol: {
+      en: ["Cleanse and prep the target facial or body area.", "Apply an even, generous layer of Matrigen Thermo Maximo R.F. Creme.", "Perform CET/RF or massage strokes continuously while maintaining glide.", "Remove excess cream gently with a warm towel or sponge and apply finishing skincare."],
+      es: ["Limpie y prepare la zona facial o corporal.", "Aplique una capa uniforme y generosa de Matrigen Thermo Maximo R.F. Creme.", "Realice los pases con RF/CET o masaje manteniendo deslizamiento continuo.", "Retire el exceso con toalla tibia o esponja y finalice con cuidado hidratante."],
+      ko: ["시술 부위를 클렌징하고 정돈합니다.", "Matrigen Thermo Maximo R.F. Creme을 도톰하고 균일하게 도포합니다.", "부드러운 슬라이딩감을 유지하며 고주파(RF) 또는 마사지 관리를 진행합니다.", "관리 후 온타월이나 스펀지로 잔여물을 가볍게 닦아내고 마무리 보습을 진행합니다."]
+    },
+    note: {
+      en: "For professional external cosmetic use only. ASEAN and local country notifications must be verified by the importing partner prior to clearance.",
+      es: "Uso cosmético externo profesional únicamente. Las notificaciones locales (ej. ASEAN, INVIMA, etc.) deben ser gestionadas por el importador.",
+      ko: "전문가용 외용 화장품입니다. 동남아·중남미 등 국가별 화장품 인허가·통보는 현지 수입사 기준에 맞춰 사전 확인해 주세요."
+    }
+  },
+  "carbon-peel": {
+    mp4: "video/carbon-peel.mp4",
+    inquire: "Cell line PRO CARBON Remover Cream (80ml)",
+    img: "img/carbon.jpg",
+    gif: "img/carbon-peel-reel.gif",
+    ig: "https://www.instagram.com/sanhomedico/reel/Dhbl_Wbg8ec/",
+    badge: { en: "Nd:YAG Laser Base", es: "Base Láser Nd:YAG", ko: "Nd:YAG 레이저 베이스" },
+    title: "Cell line PRO CARBON Remover Cream",
+    spec: "80 ml · Charcoal & Bentonite Clay Carbon Peel Base",
+    summary: {
+      en: "Professional carbon cream-gel base formulated with charcoal and bentonite clay specifically for Nd:YAG laser carbon peel (Hollywood Peel) protocols in aesthetic clinics.",
+      es: "Crema-gel base profesional con carbón y arcilla bentonita formulada para protocolos de carbon peel (Hollywood Peel) con láser Nd:YAG en clínicas estéticas.",
+      ko: "숯(Charcoal)과 벤토나이트 클레이 기반의 크림겔 제형으로, 피부과·클리닉에서 Nd:YAG 레이저 카본 필링(할리우드 필) 시술 시 베이스로 사용하는 전용 크림입니다."
+    },
+    highlights: {
+      en: ["Formulation base: Charcoal powder + Bentonite clay cream-gel", "Primary use: Carbon peel / Hollywood Peel laser base with Q-switched or Pico Nd:YAG systems", "Texture: Smooth, even spreadability designed for clean laser application and wipe-off", "Suitable for clinics operating laser toning and carbon peel menus"],
+      es: ["Base: carbón vegetal y arcilla bentonita en crema-gel", "Uso principal: base para carbon peel / Hollywood Peel con láser Nd:YAG", "Textura: aplicación uniforme y fácil retiro tras el protocolo láser", "Adecuado para clínicas con servicios de láser toning y carbon peel"],
+      ko: ["주요 베이스: 숯(Charcoal) · 벤토나이트 클레이 크림겔", "주요 용도: Q-스위치 / 피코 Nd:YAG 레이저 카본 필링(할리우드 필) 베이스 크림", "특징: 피부에 얇고 고르게 도포되며 시술 후 깔끔하게 정돈되는 텍스처", "추천 대상: 레이저 장비 보유 클리닉 및 의료·미용기기 유통사"]
+    },
+    protocol: {
+      en: ["Cleanse and thoroughly dry the skin before application.", "Apply a thin, even layer of Cell line PRO CARBON Remover Cream (avoid eye/lip area).", "Wait until the carbon layer settles/dries appropriately per clinic protocol.", "Perform Nd:YAG laser passes with proper protective eyewear per device manufacturer guidelines.", "Cleanse thoroughly and apply soothing hydration care."],
+      es: ["Limpie y seque completamente la piel antes de aplicar.", "Extienda una capa fina y uniforme evitando ojos y labios.", "Espere a que la capa se asiente según el protocolo de su clínica.", "Realice los pases con láser Nd:YAG usando protección ocular adecuada según el fabricante del equipo.", "Limpie bien y aplique cuidado calmante e hidratante."],
+      ko: ["세안 후 피부의 물기를 완전히 제거합니다.", "눈가와 입술을 피해 얇고 균일하게 도포합니다.", "클리닉 프로토콜에 따라 충분히 정착·건조될 때까지 대기합니다.", "보안경 착용 등 레이저 제조사 지침을 준수해 Nd:YAG 레이저 관리를 진행합니다.", "깨끗하게 세안·제거 후 진정 및 보습 케어로 마무리합니다."]
+    },
+    note: {
+      en: "Laser procedures must be performed only by qualified professionals following local regulations and laser device manufacturer instructions.",
+      es: "Los protocolos con láser deben ser realizados únicamente por profesionales capacitados siguiendo la normativa local y las instrucciones del equipo.",
+      ko: "레이저 시술은 반드시 관련 법규와 장비 제조사 지침에 따라 자격을 갖춘 전문가가 진행해야 합니다."
+    }
+  },
+  "venustem": {
+    mp4: "video/venustem.mp4",
+    inquire: "Venustem Cell Elixir Ampoule (6ml × 5)",
+    img: "img/venustem.jpg",
+    gif: "img/venustem-reel.gif",
+    ig: "https://www.instagram.com/sanhomedico/reel/Dhbx_E3g4BW/",
+    badge: { en: "Plant Callus · Human-Free", es: "Origen Vegetal", ko: "식물성 캘러스 · 인체유래 무첨가" },
+    title: "Venustem Cell Elixir Ampoule",
+    spec: "6 ml × 5 Vials / Box · Plant Callus Culture Ampoule",
+    summary: {
+      en: "Topical cosmetic ampoule formulated with 100% plant callus culture extracts (green tea, ginseng, and damask rose) plus aloe barbadensis leaf juice. Contains zero human-derived ingredients, making it broadly compatible across international markets.",
+      es: "Ampolla cosmética tópica con extractos de cultivo de callo 100% vegetal (té verde, ginseng y rosa damascena) y jugo de aloe vera. Sin ingredientes de origen humano, apta para revisión regulatoria en mercados internacionales.",
+      ko: "인체 유래 성분 없이 식물성 캘러스 배양 추출물(녹차·인삼·다마스크장미)과 알로에베라잎즙을 담은 6ml×5바이알 전문가용 앰플입니다. EU·ASEAN 등 글로벌 수출 시 인체유래 제약이 없는 라인입니다."
+    },
+    highlights: {
+      en: ["Packaging: 6 ml × 5 sterile-style vials per box", "Plant callus extracts: Green Tea (Camellia Sinensis), Ginseng (Panax Ginseng), Damask Rose (Rosa Damascena)", "Soothing & hydrating base: Aloe Barbadensis Leaf Juice", "100% plant-derived — free from human stem cell conditioned media"],
+      es: ["Presentación: 6 ml × 5 viales por caja", "Extractos de callo vegetal: té verde, ginseng y rosa damascena", "Base hidratante y calmante: jugo de hoja de aloe vera", "100% vegetal — sin medio condicionado de origen humano"],
+      ko: ["규격: 6 ml × 5 바이알 / 1박스", "주요 식물성 캘러스 성분: 녹차 · 인삼 · 다마스크장미 캘러스 배양 추출물", "진정·보습 베이스: 알로에베라잎즙", "인체 유래 배양액 무첨가(식물성)로 해외 통관 검토가 수월함"]
+    },
+    protocol: {
+      en: ["Cleanse and tone the skin gently.", "Dispense an appropriate amount from the 6 ml vial onto clean skin.", "Apply evenly and tap/massage gently until fully absorbed.", "Pair with non-invasive beauty care routines and finish with soothing cream or sunscreen (daytime)."],
+      es: ["Limpie y tonifique la piel suavemente.", "Aplique la cantidad adecuada del vial de 6 ml sobre la piel limpia.", "Distribuya uniformemente con suaves toques hasta su absorción.", "Combine con rutinas estéticas tópicas y finalice con crema calmante o protector solar de día."],
+      ko: ["세안 후 토너로 피부결을 정돈합니다.", "6ml 바이알에서 적당량을 덜어 피부에 도포합니다.", "부드럽게 펴 발라 가볍게 두드리며 흡수시킵니다.", "비침습 에스테틱 관리와 병행하고, 낮에는 진정 크림 및 자외선 차단제로 마무리합니다."]
+    },
+    note: {
+      en: "Topical cosmetic use only (not for injection). Full INCI and Certificate of Free Sale (CFS) coordination available upon B2B request.",
+      es: "Uso cosmético tópico únicamente (no inyectable). Listado INCI completo y coordinación de documentos de exportación disponibles bajo solicitud B2B.",
+      ko: "외용 화장품 전용(주사·침습 용도 아님). 전성분(INCI) 및 수출용 서류는 B2B 문의 시 별도 안내해 드립니다."
+    }
+  },
+  "vital-ampoule": {
+    mp4: "video/vital-ampoule.mp4",
+    inquire: "SANHO MEDICO Vital Stem Cell Repair Ampoule (30ml)",
+    img: "img/vital.jpg",
+    gif: "img/vital-ampoule-reel.gif",
+    ig: "https://www.instagram.com/sanhomedico/reel/DhbyaaLAuOJ/",
+    badge: { en: "Check Local Regulation", es: "Verificar Regulación", ko: "국가별 규제 확인 필수" },
+    title: "SANHO MEDICO Vital Stem Cell Repair Ampoule",
+    spec: "30 ml · Functional Cosmetic Ampoule (Korea)",
+    summary: {
+      en: "Functional topical cosmetic ampoule featuring Niacinamide, Adenosine, a 5-Peptide Complex, Milk Exosomes, multi-weight Hyaluronic Acid, Soluble Collagen, Ceramide NP, and Human Umbilical Mesenchymal Stem Cell Conditioned Media.",
+      es: "Ampolla cosmética funcional tópica con niacinamida, adenosina, complejo de 5 péptidos, exosomas de leche, ácido hialurónico multimolecular, colágeno soluble, ceramida NP y medio condicionado de células madre mesenquimales de cordón umbilical humano.",
+      ko: "나이아신아마이드, 아데노신, 5종 펩타이드 복합체, 밀크 엑소좀, 다중 분자량 히알루론산, 가용성 콜라겐, 세라마이드 NP와 인체제대혈세포배양액을 함유한 30ml 기능성 화장품 앰플입니다."
+    },
+    highlights: {
+      en: ["Size & Format: 30 ml dropper bottle (reported as functional cosmetic in Korea, Dec 2025)", "5-Peptide Complex: Copper Tripeptide-1, Palmitoyl Pentapeptide-4, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, sh-Oligopeptide-1", "Conditioning & Barrier: Milk Exosomes, Multi-weight Hyaluronic Acid, Soluble Collagen, Ceramide NP", "Brightening & Elasticity care: Niacinamide & Adenosine", "Exact concentration transparency: Conditioned media concentration is not publicly claimed; full verified INCI list supplied upon B2B request"],
+      es: ["Formato: frasco gotero de 30 ml (reportado como cosmético funcional en Corea, dic. 2025)", "Complejo de 5 péptidos: Copper Tripeptide-1, Palmitoyl Pentapeptide-4, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, sh-Oligopeptide-1", "Hidratación y barrera: exosomas de leche, ácido hialurónico multimolecular, colágeno soluble y ceramida NP", "Cuidado cosmético funcional: niacinamida y adenosina", "Transparencia técnica: no se declaran porcentajes no verificados; el INCI oficial completo se envía bajo solicitud B2B"],
+      ko: ["규격: 30 ml 스포이드 병 (2025년 12월 국내 기능성화장품 보고 완료)", "5종 펩타이드 복합체: Copper Tripeptide-1, Palmitoyl Pentapeptide-4, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, sh-Oligopeptide-1", "보습·장벽 케어: 밀크 엑소좀, 다중 분자량 히알루론산, 가용성 콜라겐, 세라마이드 NP", "기능성 성분: 나이아신아마이드, 아데노신", "정직한 성분 표기: 미검증 함량(ppm 등) 과장 없이 확인된 전성분표(INCI) 기준으로 자료를 제공합니다"]
+    },
+    protocol: {
+      en: ["After cleansing and toning, apply 2–3 drops across the face.", "Spread gently with fingertips until absorbed without dripping.", "Follow with a moisturizer or barrier cream to seal in hydration.", "Recommended as a topical cosmetic step for daily or post-care routines."],
+      es: ["Tras limpiar y tonificar, aplique 2–3 gotas sobre el rostro.", "Extienda suavemente con la yema de los dedos hasta su absorción.", "Continúe con crema hidratante o de barrera.", "Recomendado como paso cosmético tópico diario o complementario."],
+      ko: ["세안 및 토너 정돈 후 적당량(2~3방울)을 얼굴에 덜어냅니다.", "흘러내리지 않도록 손끝으로 부드럽게 펴 발라 흡수시킵니다.", "보습 크림이나 장벽 크림으로 수분막을 마무리합니다.", "일상 또는 관리 후 외용 화장품 단계로 사용합니다."]
+    },
+    note: {
+      en: "IMPORTANT REGULATORY NOTICE: Contains Human Umbilical Mesenchymal Stem Cell Conditioned Media (listed at #43 of ~60 INCI ingredients). Restricted/prohibited in cosmetics under EU 1223/2009 Annex II #416, ASEAN Annex II #416, Brazil, Chile, and Colombia. Always confirm import compliance with your local regulatory authority before ordering.",
+      es: "AVISO REGULATORIO IMPORTANTE: Contiene medio condicionado de origen humano (posición ~43 de ~60 ingredientes INCI). Restringido o prohibido en cosméticos en la UE, ASEAN, Brasil, Chile y Colombia. El importador debe verificar la normativa local antes de ordenar.",
+      ko: "중요 수출 규제 안내: 인체제대혈세포배양액(전성분 60여 종 중 43번째 위치)이 함유되어 있어 EU·ASEAN(베트남·태국 등)·브라질·칠레·콜롬비아 등 화장품 규제 국가에서는 수입이 제한됩니다. 반드시 현지 수입사·규제 기준을 사전 확인해 주세요."
+    }
+  },
+  "baron-rf": {
+    inquire: "BARON CET RF Machine (HR-S250)",
+    img: "img/baron-hr250.jpg",
+    badge: { en: "Aesthetic Equipment", es: "Equipo Estético", ko: "에스테틱 고주파 기기" },
+    title: "BARON CET RF Machine (HR-S250)",
+    spec: "HR Meditech · 400×340×125 mm · H 970 mm (Stand) · 14.4 kg",
+    summary: {
+      en: "Korean HR Meditech capacitive energy transfer (CET) radiofrequency system featuring a return plate, interchangeable ceramic heads, and anti-spark safety design for professional aesthetic care.",
+      es: "Sistema coreano de radiofrecuencia capacitiva (CET) fabricado por HR Meditech, con placa de retorno, cabezales cerámicos intercambiables y diseño antichispa para uso profesional.",
+      ko: "한국 HR메디텍(HR Meditech)의 용량성(CET) 고주파 시스템입니다. 플레이트와 다중 도자 헤드, 스파크 방지 설계를 갖춘 전문가용 장비입니다."
+    },
+    highlights: {
+      en: ["Manufacturer: HR Meditech (Incheon, Republic of Korea)", "Model: HR-S250 (BARON)", "Body Dimensions: 400 × 340 × 125 mm (Stand height: 970 mm)", "Weight: 14.4 kg", "Included Components: Return plate & interchangeable ceramic applicators"],
+      es: ["Fabricante: HR Meditech (Incheon, Corea del Sur)", "Modelo: HR-S250 (BARON)", "Dimensiones: 400 × 340 × 125 mm (altura con pedestal: 970 mm)", "Peso: 14.4 kg", "Componentes: placa de retorno y cabezales cerámicos intercambiables"],
+      ko: ["제조사: HR메디텍 (대한민국 인천)", "모델명: HR-S250 (BARON)", "본체 치수: 400 × 340 × 125 mm (거치대 포함 높이 970 mm)", "무게: 14.4 kg", "구성: 플레이트 및 다중 교체형 도자 헤드"]
+    },
+    protocol: {
+      en: ["Confirm proper voltage (220V 50/60 Hz) and securely place the return plate.", "Apply conductive RF cream (e.g., Matrigen Thermo Maximo R.F. Creme) evenly on skin.", "Start at a comfortable output level and keep the ceramic head moving smoothly.", "Wipe excess cream after the session and sanitize the heads per manufacturer guidance."],
+      es: ["Verifique el voltaje (220V 50/60 Hz) y coloque firmemente la placa de retorno.", "Aplique crema conductiva RF (ej. Matrigen Thermo Maximo R.F. Creme) uniformemente.", "Inicie en un nivel cómodo manteniendo movimiento continuo del cabezal.", "Limpie el exceso de crema y desinfecte los cabezales según las instrucciones del fabricante."],
+      ko: ["전원(220V 50/60Hz)을 확인하고 플레이트를 정확히 밀착시킵니다.", "고주파 전용 크림(예: Matrigen Thermo Maximo R.F. Creme)을 균일하게 도포합니다.", "적정 출력에서 시작하여 도자 헤드를 멈추지 않고 부드럽게 이동합니다.", "관리 후 크림을 정리하고 제조사 지침에 따라 헤드를 위생적으로 관리합니다."]
+    },
+    note: {
+      en: "Classified as a medical device in Korea. Buyers must verify local device classification, voltage compatibility, and import registration requirements in their destination country.",
+      es: "Clasificado como dispositivo médico en Corea. Verifique la clasificación regulatoria, compatibilidad de voltaje y permisos de importación en su país.",
+      ko: "국내에서는 의료기기로 분류된 제품입니다. 해외 수입 시 대상 국가의 기기 인허가 및 전압 규격을 반드시 사전 확인해 주세요."
+    }
+  }
+};
+
+function openDetail(pid) {
+  const lang = document.documentElement.lang || "en";
+  let d = PRODUCT_DETAILS[pid];
+  if (!d) {
+    // Fallback for Matrigen Care cards using DOM content
+    const card = document.querySelector(`.card[data-detail="${pid}"]`);
+    if (!card) return;
+    const imgEl = card.querySelector("img");
+    const titleEl = card.querySelector(".card-title");
+    const specEl = card.querySelector(".card-spec");
+    const textEl = card.querySelector(".card-text");
+    const btnEl = card.querySelector("[data-inquire]");
+    d = {
+      inquire: btnEl ? btnEl.dataset.inquire : (titleEl ? titleEl.textContent : "Sanho Medico"),
+      img: imgEl ? imgEl.getAttribute("src") : "img/matrigen.jpg",
+      badge: { en: "Matrigen Care", es: "Línea Matrigen", ko: "메트리젠 케어" },
+      title: titleEl ? titleEl.textContent : "",
+      spec: specEl ? specEl.textContent : "",
+      summary: { en: textEl ? textEl.textContent : "", es: textEl ? textEl.textContent : "", ko: textEl ? textEl.textContent : "" },
+      highlights: {
+        en: ["Professional Korean skincare line distributed by Sanho Medico", "Full INCI & export spec sheets available upon B2B inquiry", "B2B wholesale export inquiries only"],
+        es: ["Línea profesional coreana distribuida por Sanho Medico", "Listado INCI y fichas técnicas disponibles bajo solicitud B2B", "Solo consultas de exportación mayorista B2B"],
+        ko: ["산호메디코가 공급하는 한국 메트리젠 전문 케어 라인", "전성분(INCI) 및 수출용 자료는 B2B 문의 시 별도 제공", "해외 B2B 도매·수출 문의 전용"]
+      },
+      protocol: {
+        en: ["Apply as directed on product label during daily or professional skincare routines.", "Patch test recommended for sensitive skin."],
+        es: ["Aplique según las indicaciones de la etiqueta en su rutina profesional o diaria.", "Se recomienda prueba de sensibilidad en piel delicada."],
+        ko: ["제품 라벨의 안내에 따라 일상 또는 관리실 케어 단계에서 사용합니다.", "민감 피부의 경우 사전 패치 테스트를 권장합니다."]
+      },
+      note: {
+        en: "Topical cosmetic product. Local import compliance is verified by the importing partner.",
+        es: "Producto cosmético tópico. La conformidad regulatoria local corresponde al importador.",
+        ko: "외용 화장품입니다. 국가별 수입 요건은 현지 수입사 기준을 확인해 주세요."
+      }
+    };
+  }
+  const t = (obj) => (obj && (obj[lang] || obj.en)) || "";
+  const listHtml = (arr) => (arr || []).map(item => `<li>${item}</li>`).join("");
+  const lblHighlights = lang === "ko" ? "핵심 사양 및 주요 성분" : (lang === "es" ? "Especificaciones e Ingredientes Clave" : "Key Specs & Active Ingredients");
+  const lblProtocol = lang === "ko" ? "단계별 사용 방법" : (lang === "es" ? "Protocolo de Uso" : "Step-by-Step Protocol");
+  const lblVideo = lang === "ko" ? "제품 데모 영상" : (lang === "es" ? "Video Demo" : "Demo Video Preview");
+  const lblInq = lang === "ko" ? "이 제품 B2B 수출 문의하기" : (lang === "es" ? "Consultar Exportación B2B" : "Inquire About This Product");
+  const lblBack = lang === "ko" ? "← 목록으로" : (lang === "es" ? "← Volver" : "← Back to Catalog");
+
+  document.getElementById("detailBackBtn").textContent = lblBack;
+  document.getElementById("detailContent").innerHTML = `
+    <div class="detail-grid">
+      <div>
+        <div class="detail-media">
+          <img src="${d.img}" alt="${d.title}">
+        </div>
+        ${d.mp4 ? `
+        <div class="detail-video-box">
+          <video src="${d.mp4}" poster="${d.img}" controls playsinline preload="metadata"></video>
+          <div class="detail-video-cap">
+            <span>${lblVideo}</span>
+            ${d.ig ? `<a href="${d.ig}" target="_blank" rel="noopener">Instagram HD →</a>` : ""}
+          </div>
+        </div>` : (d.gif ? `
+        <div class="detail-video-box">
+          <img src="${d.gif}" alt="${d.title} demo video">
+          <div class="detail-video-cap">
+            <span>${lblVideo}</span>
+            ${d.ig ? `<a href="${d.ig}" target="_blank" rel="noopener">Instagram HD →</a>` : ""}
+          </div>
+        </div>` : "")}
+      </div>
+      <div>
+        <span class="badge badge-safe">${t(d.badge)}</span>
+        <h2 class="detail-title">${d.title}</h2>
+        <div class="detail-spec">${d.spec}</div>
+        <p class="detail-summary">${t(d.summary)}</p>
+        <div class="detail-block">
+          <h4>${lblHighlights}</h4>
+          <ul class="detail-list">${listHtml(d.highlights[lang] || d.highlights.en)}</ul>
+        </div>
+        <div class="detail-block">
+          <h4>${lblProtocol}</h4>
+          <ul class="detail-list">${listHtml(d.protocol[lang] || d.protocol.en)}</ul>
+        </div>
+        <div class="detail-note">${t(d.note)}</div>
+        <div class="detail-cta-row">
+          <button type="button" class="btn btn-primary" id="detailInquireBtn">${lblInq}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const page = document.getElementById("detailPage");
+  page.classList.add("open");
+  page.setAttribute("aria-hidden", "false");
+  page.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("detailInquireBtn").addEventListener("click", () => {
+    closeDetail();
+    const sel = document.getElementById("inqProduct");
+    if (sel) {
+      for (const opt of sel.options) {
+        if (opt.value === d.inquire) { sel.value = d.inquire; break; }
+      }
+      if (typeof updateInquiry === "function") updateInquiry();
+    }
+    const sec = document.getElementById("inquiry");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+function closeDetail() {
+  const page = document.getElementById("detailPage");
+  page.classList.remove("open");
+  page.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("detailBackBtn").addEventListener("click", closeDetail);
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".card-cta") || e.target.closest(".video-link")) return;
+  const trigger = e.target.closest("[data-detail]");
+  if (trigger) {
+    openDetail(trigger.dataset.detail);
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeDetail();
+});
+</script>
+
+</body>
+</html>
