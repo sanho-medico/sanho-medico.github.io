@@ -1090,7 +1090,7 @@ footer {
           <li><span class="info-k" data-i18n="kRep">Representative</span><span class="info-v">Jinwhan Moon</span></li>
           <li><span class="info-k" data-i18n="kEst">Established</span><span class="info-v">April 1, 2011</span></li>
           <li><span class="info-k" data-i18n="kAddr">Location</span><span class="info-v">Paju, Gyeonggi-do, Republic of Korea</span></li>
-          <li><span class="info-k" data-i18n="kEmail">Export Email</span><span class="info-v">sales.sanho@outlook.kr</span></li>
+          <li><span class="info-k" data-i18n="kEmail">Export Email</span><span class="info-v">sales@sanhomedico.com</span></li>
         </ul>
       </div>
 
@@ -1130,7 +1130,7 @@ footer {
           <textarea id="inqPreview" readonly style="min-height: 120px; font-size: 13.5px; background: var(--surface-alt);"></textarea>
         </div>
         <div class="form-actions">
-          <a id="mailtoBtn" class="btn btn-primary" href="mailto:sales.sanho@outlook.kr" data-i18n="btnSendEmail">Open Email App</a>
+          <a id="mailtoBtn" class="btn btn-primary" href="mailto:sales@sanhomedico.com" data-i18n="btnSendEmail">Open Email App</a>
           <button id="selectBtn" type="button" class="btn btn-ghost" data-i18n="btnSelect">Select Inquiry Text</button>
           <a class="btn btn-ghost" href="https://sanhomedico.tradekorea.com/company.do" target="_blank" rel="noopener">TradeKorea</a>
         </div>
@@ -1218,7 +1218,7 @@ const I18N = {
     btnSendEmail: "Open Email App",
     lblPreview: "Ready-to-Send Inquiry Text (long-press to copy)",
     btnSelect: "Select All Text",
-    copied: "Selected! Copy and send to sales.sanho@outlook.kr",
+    copied: "Selected! Copy and send to sales@sanhomedico.com",
     legalNote: "All products are for professional aesthetic cosmetic care only, not medical treatment. Local import compliance is the responsibility of the importing partner."
   },
   es: {
@@ -1285,7 +1285,7 @@ const I18N = {
     btnSendEmail: "Abrir Correo",
     lblPreview: "Texto listo para enviar (mantenga pulsado para copiar)",
     btnSelect: "Seleccionar texto",
-    copied: "¡Seleccionado! Copie y envíe a sales.sanho@outlook.kr",
+    copied: "¡Seleccionado! Copie y envíe a sales@sanhomedico.com",
     legalNote: "Todos los productos son para cuidado cosmético estético profesional únicamente, no para tratamiento médico. El cumplimiento regulatorio local corresponde al importador."
   },
   ko: {
@@ -1345,7 +1345,7 @@ const I18N = {
     btnSendEmail: "메일 앱 열기",
     lblPreview: "바로 보낼 문의 내용 (길게 눌러 복사)",
     btnSelect: "문의 내용 전체 선택",
-    copied: "선택됐어요! 복사해서 sales.sanho@outlook.kr 로 보내면 됩니다.",
+    copied: "선택됐어요! 복사해서 sales@sanhomedico.com 로 보내면 됩니다.",
     legalNote: "모든 제품은 전문 에스테틱 미용 관리용이며 의료 치료 목적이 아닙니다. 수입국 현지 법규 준수 여부는 수입사 책임입니다."
   }
 };
@@ -1393,10 +1393,10 @@ function updateMailto() {
   const { subject, body } = buildInquiryText();
   const preview = document.getElementById("inqPreview");
   if (preview) {
-    preview.value = `To: sales.sanho@outlook.kr\nSubject: ${subject}\n\n${body}`;
+    preview.value = `To: sales@sanhomedico.com\nSubject: ${subject}\n\n${body}`;
   }
   const mailBtn = document.getElementById("mailtoBtn");
-  if (mailBtn) mailBtn.href = `mailto:sales.sanho@outlook.kr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (mailBtn) mailBtn.href = `mailto:sales@sanhomedico.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 document.querySelectorAll(".lang-btn").forEach(btn => {
