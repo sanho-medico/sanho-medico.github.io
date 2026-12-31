@@ -113,25 +113,19 @@ img { display: block; max-width: 100%; }
   color: var(--accent);
   white-space: nowrap;
 }
-.brand img.wm-en, .brand img.wm-ko,
-.detail-wm img.wm-en, .detail-wm img.wm-ko {
+.brand img.wm-stacked,
+.detail-wm img.wm-stacked {
   width: auto;
   display: block;
   object-fit: contain;
 }
-.brand img.wm-en { height: 29px; }
-.brand img.wm-ko { height: 34px; display: none; }
-.detail-wm img.wm-en { height: 24px; }
-.detail-wm img.wm-ko { height: 27px; display: none; }
-html[lang="ko"] .brand img.wm-en,
-html[lang="ko"] .detail-wm img.wm-en { display: none; }
-html[lang="ko"] .brand img.wm-ko,
-html[lang="ko"] .detail-wm img.wm-ko { display: block; }
+.brand > img:first-child { width: auto; height: 48px; }
+.brand img.wm-stacked { height: 42px; }
+.detail-wm img.wm-stacked { height: 34px; }
 @media (max-width: 480px) {
   .brand { gap: 8px; }
-  .brand > img:first-child { width: auto; height: 30px; }
-  .brand img.wm-en { height: 19px; }
-  .brand img.wm-ko { height: 23px; }
+  .brand > img:first-child { width: auto; height: 35px; }
+  .brand img.wm-stacked { height: 30px; }
   .lang-btn { padding: 5px 8px; font-size: 11px; }
 }
 .lang-switch {
@@ -796,8 +790,7 @@ footer {
   <div class="topbar-inner">
     <a class="brand notranslate" href="#top" translate="no">
       <img src="img/logo-red.png" alt="SANHO MEDICO">
-      <img class="wm-en" src="img/wordmark-en.png" alt="SANHO MEDICO">
-      <img class="wm-ko" src="img/wordmark-ko.png" alt="산호메디코">
+      <img class="wm-stacked" src="img/wordmark-stacked.png" alt="SANHO MEDICO 산호메디코">
     </a>
     <nav class="lang-switch" aria-label="Language">
       <button class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
@@ -1490,7 +1483,7 @@ applyLang(currentLang);
   <div class="detail-topbar">
     <div class="detail-topbar-inner">
       <button type="button" class="detail-back" id="detailBackBtn">← Back</button>
-      <span class="detail-wm notranslate" translate="no"><img class="wm-en" src="img/wordmark-en.png" alt="SANHO MEDICO"><img class="wm-ko" src="img/wordmark-ko.png" alt="산호메디코"></span>
+      <span class="detail-wm notranslate" translate="no"><img class="wm-stacked" src="img/wordmark-stacked.png" alt="SANHO MEDICO 산호메디코"></span>
     </div>
   </div>
   <div class="detail-wrap" id="detailContent"></div>
