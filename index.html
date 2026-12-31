@@ -103,9 +103,9 @@ img { display: block; max-width: 100%; }
 }
 .brand-name {
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 28px;
+  font-size: 36px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
@@ -113,7 +113,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 480px) {
   .brand { gap: 8px; }
   .brand img { width: auto; height: 30px; }
-  .brand-name { font-size: 20px; letter-spacing: 0.03em; }
+  .brand-name { font-size: 23px; letter-spacing: 0.02em; }
   .lang-btn { padding: 5px 8px; font-size: 11px; }
 }
 .lang-switch {
@@ -1348,6 +1348,7 @@ const I18N = {
     pMatEnigma: "관리 전·데일리 클렌징에 쓰기 좋은 펌프형 올인원 젤 클렌저입니다.",
     pMatNMNFoam: "산뜻한 마무리감과 촉촉한 수분감을 남기는 200ml 데일리 클렌징 폼입니다.",
     pMatMist: "미세한 입자로 수분과 광채를 빠르게 채워 주는 밀키웨이 미스트입니다.",
+    btnDetails: "상세 보기",
     btnInquireItem: "이 제품 문의하기",
     supTitle: "B2B 파트너 수출 지원",
     supDesc: "해외 수입사와 유통사가 현지 인허가 및 통관 절차를 검토할 수 있도록 기본 수출·기술 서류를 준비해 드립니다.",
@@ -1469,7 +1470,7 @@ applyLang(currentLang);
   <div class="detail-topbar">
     <div class="detail-topbar-inner">
       <button type="button" class="detail-back" id="detailBackBtn">← Back</button>
-      <span class="notranslate" translate="no" data-i18n="brandName" style="font-size:26px;font-weight:800;letter-spacing:0.05em;color:var(--accent);">SANHO MEDICO</span>
+      <span class="notranslate" translate="no" data-i18n="brandName" style="font-size:30px;font-weight:800;letter-spacing:0.04em;color:var(--accent);">SANHO MEDICO</span>
     </div>
   </div>
   <div class="detail-wrap" id="detailContent"></div>
