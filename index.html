@@ -1574,6 +1574,24 @@ const PRODUCT_DETAILS = {
   "baron-rf": {
     inquire: "BARON CET RF Machine (HR-S250)",
     img: "img/baron-hr250.jpg",
+    gallery: [
+      {
+        src: "img/baron-cet-electrodes.png",
+        cap: {
+          en: "CET Ceramic Electrode Set (7 sizes, representative)",
+          es: "Set de electrodos cerámicos CET (7 tamaños, referencial)",
+          ko: "CET 전용 도자 일렉트로드 (7종, 대표 이미지)"
+        }
+      },
+      {
+        src: "img/baron-return-plate.png",
+        cap: {
+          en: "RF Return Plate & Cable (representative)",
+          es: "Placa de retorno RF y cable (referencial)",
+          ko: "고주파 접지 플레이트·케이블 (대표 이미지)"
+        }
+      }
+    ],
     badge: { en: "Aesthetic Equipment", es: "Equipo Estético", ko: "에스테틱 고주파 기기" },
     title: "BARON CET RF Machine (HR-S250)",
     spec: "Made in Korea · 0.3 / 0.5 MHz · 400×340×125 mm · H 970 mm (Stand) · 14.4 kg",
@@ -1675,6 +1693,14 @@ function openDetail(pid) {
         <div class="detail-media">
           <img src="${d.img}" alt="${d.title}">
         </div>
+        ${d.gallery && d.gallery.length ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+          ${d.gallery.map(g => `
+          <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+            <img src="${g.src}" alt="${(g.cap && g.cap[lang]) || d.title}" style="width:100%;aspect-ratio:1/1;object-fit:contain;padding:10px;display:block;background:#fff;">
+            <figcaption style="padding:8px 10px;font-size:11.5px;color:var(--ink-soft);background:var(--surface);border-top:1px solid var(--line);text-align:center;">${(g.cap && g.cap[lang]) || ""}</figcaption>
+          </figure>`).join("")}
+        </div>` : ""}
         ${d.yt ? `
         <div class="detail-video-box">
           <div style="position:relative;padding-top:56.25%;width:100%;">
