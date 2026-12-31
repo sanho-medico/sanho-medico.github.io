@@ -1576,19 +1576,12 @@ const PRODUCT_DETAILS = {
     img: "img/baron-hr250.jpg",
     gallery: [
       {
-        src: "img/baron-cet-electrodes.png",
+        src: "img/baron-components-set.png",
+        full: true,
         cap: {
-          en: "CET Ceramic Electrode Set (7 sizes, representative)",
-          es: "Set de electrodos cerámicos CET (7 tamaños, referencial)",
-          ko: "CET 전용 도자 일렉트로드 (7종, 대표 이미지)"
-        }
-      },
-      {
-        src: "img/baron-return-plate.png",
-        cap: {
-          en: "RF Return Plate & Cable (representative)",
-          es: "Placa de retorno RF y cable (referencial)",
-          ko: "고주파 접지 플레이트·케이블 (대표 이미지)"
+          en: "Included Components: Metal Return Plate, RF Probes (Body & Face), and CET Ceramic Electrodes (7 Sizes)",
+          es: "Componentes incluidos: placa de retorno metálica, sondas RF (cuerpo y rostro) y electrodos cerámicos CET (7 tamaños)",
+          ko: "기본 구성: 메탈 접지 플레이트, RF 핸드피스 2종(바디·페이스), CET 전용 도자 일렉트로드 7종"
         }
       }
     ],
@@ -1607,7 +1600,7 @@ const PRODUCT_DETAILS = {
         "Frequency: 0.3 MHz + 0.5 MHz (Dual Frequency)",
         "Body Dimensions (W × D × H): 400 × 340 × 125 mm (Stand height: 970 mm)",
         "Weight: 14.4 kg · Power: 220V 50/60 Hz (verify destination voltage)",
-        "Included Components: Return plate & interchangeable ceramic electrodes (anti-spark design)",
+        "Included Components: Metal return plate, 2 RF probes (Body & Face), and 7 interchangeable CET ceramic electrodes (anti-spark design)",
         "Product specs, operation guide & B2B quotation available via sales@sanhomedico.com"
       ],
       es: [
@@ -1616,7 +1609,7 @@ const PRODUCT_DETAILS = {
         "Frecuencia: 0.3 MHz + 0.5 MHz (Doble frecuencia)",
         "Dimensiones (An × Pr × Al): 400 × 340 × 125 mm (altura con pedestal: 970 mm)",
         "Peso: 14.4 kg · Energía: 220V 50/60 Hz (verificar voltaje local)",
-        "Componentes: placa de retorno y electrodos cerámicos intercambiables (diseño antichispa)",
+        "Componentes: placa de retorno metálica, 2 sondas RF (cuerpo y rostro) y 7 electrodos cerámicos CET intercambiables (diseño antichispa)",
         "Fichas técnicas, guía de uso y cotización B2B disponibles vía sales@sanhomedico.com"
       ],
       ko: [
@@ -1625,7 +1618,7 @@ const PRODUCT_DETAILS = {
         "주파수: 0.3 MHz + 0.5 MHz 겸용",
         "본체 치수(W × D × H): 400 × 340 × 125 mm (거치대 포함 높이 970 mm)",
         "무게: 14.4 kg · 전원: 220V 50/60 Hz (수출국 전압 사전 확인)",
-        "구성: 플레이트 및 다중 교체형 도자 일렉트로드 (스파크 방지 설계)",
+        "구성: 메탈 접지 플레이트, RF 핸드피스 2종(바디·페이스), 교체형 CET 도자 일렉트로드 7종 (스파크 방지 설계)",
         "상세 자료·사용 가이드·B2B 견적 문의: sales@sanhomedico.com"
       ]
     },
@@ -1694,11 +1687,11 @@ function openDetail(pid) {
           <img src="${d.img}" alt="${d.title}">
         </div>
         ${d.gallery && d.gallery.length ? `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+        <div style="display:grid;grid-template-columns:${d.gallery.length === 1 || d.gallery[0].full ? '1fr' : '1fr 1fr'};gap:12px;margin-top:14px;">
           ${d.gallery.map(g => `
           <figure style="margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;">
-            <img src="${g.src}" alt="${(g.cap && g.cap[lang]) || d.title}" style="width:100%;aspect-ratio:1/1;object-fit:contain;padding:10px;display:block;background:#fff;">
-            <figcaption style="padding:8px 10px;font-size:11.5px;color:var(--ink-soft);background:var(--surface);border-top:1px solid var(--line);text-align:center;">${(g.cap && g.cap[lang]) || ""}</figcaption>
+            <img src="${g.src}" alt="${(g.cap && g.cap[lang]) || d.title}" style="width:100%;${g.full ? 'height:auto;max-height:680px;' : 'aspect-ratio:1/1;'}object-fit:contain;padding:10px;display:block;background:#fff;">
+            <figcaption style="padding:9px 12px;font-size:12px;color:var(--ink-soft);background:var(--surface);border-top:1px solid var(--line);text-align:center;">${(g.cap && g.cap[lang]) || ""}</figcaption>
           </figure>`).join("")}
         </div>` : ""}
         ${d.yt ? `
