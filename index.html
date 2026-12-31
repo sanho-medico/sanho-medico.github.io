@@ -1007,6 +1007,17 @@ footer {
         <p class="section-desc" data-i18n="vidDesc">Tap any video card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.</p>
       </div>
       <div class="video-grid">
+        <article class="video-card" data-detail="baron-rf">
+          <div class="video-thumb">
+            <video src="video/baron-rf-30s.mp4" poster="img/baron-hr250.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="BARON HR-S250 CET RF 30-second overview video"></video>
+            <span class="video-badge">VIDEO · CET RF</span>
+          </div>
+          <div class="video-body">
+            <div class="video-title">BARON HR-S250 × Matrigen R.F.</div>
+            <div class="video-sub">0.3 / 0.5 MHz CET RF · Components &amp; cream pairing</div>
+            <span class="video-link">View specs →</span>
+          </div>
+        </article>
         <article class="video-card" data-detail="matrigen-rf">
           <div class="video-thumb">
             <video src="video/matrigen-rf.mp4" poster="img/matrigen.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Matrigen Thermo Maximo R.F. Creme demo video"></video>
@@ -1572,6 +1583,7 @@ const PRODUCT_DETAILS = {
     }
   },
   "baron-rf": {
+    mp4: "video/baron-rf-30s.mp4",
     inquire: "BARON CET RF Machine (HR-S250)",
     img: "img/baron-hr250.jpg",
     gallery: [
