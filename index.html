@@ -629,6 +629,111 @@ footer {
     color: var(--accent);
     text-decoration: none;
   }
+  .video-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(20, 16, 15, 0.62);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 0 3px;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .video-card:hover .video-play { background: var(--accent); transform: scale(1.04); }
+  .video-play:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .video-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .video-actions .video-link { margin-top: 0; }
+  button.video-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .video-spec { color: var(--ink-soft); }
+  button.video-link:hover, .video-spec:hover { text-decoration: underline; }
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(12, 10, 9, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .video-modal.open { display: flex; }
+  .video-modal-card {
+    position: relative;
+    width: min(480px, 100%);
+    max-height: 100%;
+    background: #141110;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+  }
+  .video-modal-card video {
+    width: 100%;
+    max-height: 76vh;
+    background: #000;
+    display: block;
+    object-fit: contain;
+  }
+  .video-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 0;
+    background: rgba(20, 16, 15, 0.72);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .video-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #1d1a19;
+    color: #F5F0E8;
+  }
+  .video-modal-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  .video-modal-specs {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid rgba(245, 240, 232, 0.35);
+    color: #F5F0E8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .video-modal-specs:hover { border-color: var(--accent); }
   .card { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
   .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(176, 114, 98, 0.10); }
   .card-actions {
@@ -942,7 +1047,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.01 Cell Elixir Ampoule</h3>
             <div class="card-spec">6 ml × 10 vials · Op.01 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus01">ORGAN OPUS Op.01 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 6 ml × 10 vial format for clinic finishing and retail ritual. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus01">Recommended skin type: all skin types, especially dry and dull skin · Key point: light, fast-absorbing cell elixir ampoule in a 6 ml × 10-vial clinic pack for finishing care and daily ritual · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-01" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.01 Cell Elixir Ampoule (6ml × 10)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -955,7 +1060,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.02 Thermo Therapy Cream</h3>
             <div class="card-spec">800 ml · Op.02 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus02">ORGAN OPUS Op.02 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 800 ml professional cabin-size format for body and facial care. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus02">Recommended skin type: all skin types, especially dry and tight-feeling skin · Key point: 800 ml cabin-size cream with a rich, smooth glide for RF, thermo device and massage sessions on the face and body · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-02" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.02 Thermo Therapy Cream (800ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -968,7 +1073,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.03 Repair Serum</h3>
             <div class="card-spec">30 ml · Op.03 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus03">ORGAN OPUS Op.03 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 30 ml serum format for daily repair care. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus03">Recommended skin type: dry skin and skin that feels easily irritated · Key point: daily 30 ml repair serum with a silky, lightweight finish for comfortable hydration · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-03" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.03 Repair Serum (30ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -981,7 +1086,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.04 Tone Up Sun Cream</h3>
             <div class="card-spec">40 ml · Op.04 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus04">ORGAN OPUS Op.04 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 40 ml daily sun care format with tone-up positioning. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus04">Recommended skin type: all skin types, especially dull or uneven tone · Key point: light, non-sticky 40 ml daily sun cream with a natural radiant tone-up finish · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-04" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.04 Tone Up Sun Cream (40ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -994,7 +1099,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.05 Soothing Recovery Gel</h3>
             <div class="card-spec">200 ml · Op.05 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus05">ORGAN OPUS Op.05 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 200 ml soothing gel format for post-care comfort. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus05">Recommended skin type: dry, sensitive or heat-stressed skin after care · Key point: fresh 200 ml soothing gel that cools and hydrates tired skin after aesthetic care · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-05" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.05 Soothing Recovery Gel (200ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1007,7 +1112,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.06 Tinted Recovery Balm</h3>
             <div class="card-spec">50 ml · Op.06 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus06">ORGAN OPUS Op.06 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 50 ml tinted balm format for post-care tone coverage. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus06">Recommended skin type: dry skin with uneven tone that needs light coverage · Key point: 50 ml tinted balm that blends moisture with light coverage for a comfortable post-care finish · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-06" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.06 Tinted Recovery Balm (50ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1020,7 +1125,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.07 Exosome Excellent Pack</h3>
             <div class="card-spec">80 g · Op.07 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus07">ORGAN OPUS Op.07 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 80 g peel-off pack format for intensive glow care. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus07">Recommended skin type: dull, dry skin that needs a glow boost · Key point: 80 g peel-off glow mask that leaves skin smooth and dewy · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-07" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.07 Exosome Excellent Pack (80g)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1033,7 +1138,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.08 Collagen Volume Pack</h3>
             <div class="card-spec">60 g · Op.08 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus08">ORGAN OPUS Op.08 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 60 g wrapping pack format for volume and firmness care. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus08">Recommended skin type: skin that looks dry and lacks firmness or volume · Key point: 60 g wrapping pack for a plump, glossy and deeply moisturized finish · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-08" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.08 Collagen Volume Pack (60g)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1046,7 +1151,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.09 All Gel Cleanser</h3>
             <div class="card-spec">150 ml · Op.09 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus09">ORGAN OPUS Op.09 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 150 ml all-in-one gel cleanser format for daily and pre-care cleansing. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus09">Recommended skin type: all skin types, including oily and combination skin · Key point: 150 ml all-in-one gel pump cleanser for pre-treatment and daily cleansing without tightness · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-09" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.09 All Gel Cleanser (150ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1059,7 +1164,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.10 Beta Cleansing Foam</h3>
             <div class="card-spec">200 ml · Op.10 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus10">ORGAN OPUS Op.10 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 200 ml foaming cleanser format for gentle daily cleansing. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus10">Recommended skin type: all skin types, especially combination to oily skin · Key point: 200 ml fine-foam cleanser that leaves skin clean, hydrated and comfortable · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-10" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.10 Beta Cleansing Foam (200ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1072,7 +1177,7 @@ footer {
             <span class="badge badge-opus" data-i18n="badgeOpus">Made to Order</span>
             <h3 class="card-title">ORGAN OPUS Op.11 Exosome Milkyway Mist</h3>
             <div class="card-spec">80 ml · Op.11 · Private-Label ODM</div>
-            <p class="card-text" data-i18n="pOpus11">ORGAN OPUS Op.11 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 80 ml fine-mist format for quick hydration and finish. Specifications and sample terms are confirmed upon B2B inquiry.</p>
+            <p class="card-text" data-i18n="pOpus11">Recommended skin type: all skin types, especially dry skin needing a quick moisture boost · Key point: 80 ml fine-spray milky mist for quick hydration and a radiant finish before or after care · MOQ &amp; lead time confirmed per order</p>
             <div class="card-actions"><button type="button" class="card-detail-btn" data-detail="opus-11" data-i18n="btnDetails">Details</button><button type="button" class="card-cta" style="flex:1;" data-inquire="ORGAN OPUS Op.11 Exosome Milkyway Mist (80ml)" data-i18n="btnInquireItem">Inquire for B2B</button></div>
           </div>
         </article>
@@ -1084,62 +1189,82 @@ footer {
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title" data-i18n="vidTitle">Demo Videos &amp; Usage Protocols</h2>
-        <p class="section-desc" data-i18n="vidDesc">Tap any video card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.</p>
+        <p class="section-desc" data-i18n="vidDesc">Tap ▶ to play a demo video in a pop-up, or tap the card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.</p>
       </div>
       <div class="video-grid">
-        <article class="video-card" data-detail="baron-rf">
+        <article class="video-card" data-detail="baron-rf" data-video-src="video/baron-rf-30s.mp4" data-video-poster="img/baron-hr250.jpg">
           <div class="video-thumb">
-            <video src="video/baron-rf-30s.mp4" poster="img/baron-hr250.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="BARON HR-S250 CET RF 30-second overview video"></video>
+            <video src="video/baron-rf-30s.mp4" poster="img/baron-hr250.jpg" muted playsinline preload="metadata" aria-label="BARON HR-S250 CET RF 30-second overview video"></video>
+            <button type="button" class="video-play" data-play aria-label="Play video: BARON HR-S250 × Matrigen R.F."><span aria-hidden="true">▶</span></button>
             <span class="video-badge">VIDEO · CET RF</span>
           </div>
           <div class="video-body">
             <div class="video-title">BARON HR-S250 × Matrigen R.F.</div>
             <div class="video-sub">0.3 / 0.5 MHz CET RF · Components &amp; cream pairing</div>
-            <span class="video-link">View specs →</span>
+            <div class="video-actions">
+              <button type="button" class="video-link video-watch" data-play data-i18n="btnWatch">▶ Watch video</button>
+              <span class="video-link video-spec" data-i18n="btnSpecs">View specs →</span>
+            </div>
           </div>
         </article>
-        <article class="video-card" data-detail="matrigen-rf">
+        <article class="video-card" data-detail="matrigen-rf" data-video-src="video/matrigen-rf.mp4" data-video-poster="img/matrigen.jpg">
           <div class="video-thumb">
-            <video src="video/matrigen-rf.mp4" poster="img/matrigen.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Matrigen Thermo Maximo R.F. Creme demo video"></video>
+            <video src="video/matrigen-rf.mp4" poster="img/matrigen.jpg" muted playsinline preload="metadata" aria-label="Matrigen Thermo Maximo R.F. Creme demo video"></video>
+            <button type="button" class="video-play" data-play aria-label="Play video: Matrigen Thermo Maximo R.F. Creme"><span aria-hidden="true">▶</span></button>
             <span class="video-badge">REEL · RF</span>
           </div>
           <div class="video-body">
             <div class="video-title">Matrigen Thermo Maximo R.F. Creme</div>
             <div class="video-sub" data-i18n="vSubMat">800 ml · RF &amp; massage base cream protocol</div>
-            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/DhbjZD2AVJD/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+            <div class="video-actions">
+              <button type="button" class="video-link video-watch" data-play data-i18n="btnWatch">▶ Watch video</button>
+              <span class="video-link video-spec" data-i18n="btnSpecs">View specs →</span>
+            </div>
           </div>
         </article>
-        <article class="video-card" data-detail="carbon-peel">
+        <article class="video-card" data-detail="carbon-peel" data-video-src="video/carbon-peel.mp4" data-video-poster="img/carbon.jpg">
           <div class="video-thumb">
-            <video src="video/carbon-peel.mp4" poster="img/carbon.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Cell line PRO CARBON Remover Cream demo video"></video>
+            <video src="video/carbon-peel.mp4" poster="img/carbon.jpg" muted playsinline preload="metadata" aria-label="Cell line PRO CARBON Remover Cream demo video"></video>
+            <button type="button" class="video-play" data-play aria-label="Play video: Cell line PRO CARBON Remover Cream"><span aria-hidden="true">▶</span></button>
             <span class="video-badge">REEL · LASER</span>
           </div>
           <div class="video-body">
             <div class="video-title">Cell line PRO CARBON Remover Cream</div>
             <div class="video-sub" data-i18n="vSubCar">80 ml · Nd:YAG carbon peel base protocol</div>
-            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/Dhbl_Wbg8ec/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+            <div class="video-actions">
+              <button type="button" class="video-link video-watch" data-play data-i18n="btnWatch">▶ Watch video</button>
+              <span class="video-link video-spec" data-i18n="btnSpecs">View specs →</span>
+            </div>
           </div>
         </article>
-        <article class="video-card" data-detail="venustem">
+        <article class="video-card" data-detail="venustem" data-video-src="video/venustem.mp4" data-video-poster="img/venustem.jpg">
           <div class="video-thumb">
-            <video src="video/venustem.mp4" poster="img/venustem.jpg" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="Venustem Cell Elixir Ampoule demo video"></video>
+            <video src="video/venustem.mp4" poster="img/venustem.jpg" muted playsinline preload="metadata" aria-label="Venustem Cell Elixir Ampoule demo video"></video>
+            <button type="button" class="video-play" data-play aria-label="Play video: Venustem Cell Elixir Ampoule"><span aria-hidden="true">▶</span></button>
             <span class="video-badge">REEL · PLANT</span>
           </div>
           <div class="video-body">
             <div class="video-title">Venustem Cell Elixir Ampoule</div>
             <div class="video-sub" data-i18n="vSubVen">6 ml × 5 · Plant callus culture ampoule</div>
-            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/Dhbx_E3g4BW/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+            <div class="video-actions">
+              <button type="button" class="video-link video-watch" data-play data-i18n="btnWatch">▶ Watch video</button>
+              <span class="video-link video-spec" data-i18n="btnSpecs">View specs →</span>
+            </div>
           </div>
         </article>
-        <article class="video-card" data-detail="vital-ampoule">
+        <article class="video-card" data-detail="vital-ampoule" data-video-src="video/vital-ampoule.mp4" data-video-poster="img/vital.jpg?v=20270101sm">
           <div class="video-thumb">
-            <video src="video/vital-ampoule.mp4" poster="img/vital.jpg?v=20270101sm" controls playsinline muted loop preload="metadata" onclick="event.stopPropagation();" aria-label="SANHO MEDICO Vital Stem Cell Repair Ampoule demo video"></video>
+            <video src="video/vital-ampoule.mp4" poster="img/vital.jpg?v=20270101sm" muted playsinline preload="metadata" aria-label="SANHO MEDICO Vital Stem Cell Repair Ampoule demo video"></video>
+            <button type="button" class="video-play" data-play aria-label="Play video: Vital Stem Cell Repair Ampoule"><span aria-hidden="true">▶</span></button>
             <span class="video-badge">REEL · AMPOULE</span>
           </div>
           <div class="video-body">
             <div class="video-title">Vital Stem Cell Repair Ampoule</div>
             <div class="video-sub" data-i18n="vSubVit">30 ml · 5-peptide &amp; conditioned media guide</div>
-            <a class="video-link" href="https://www.instagram.com/sanhomedico/reel/DhbyaaLAuOJ/" target="_blank" rel="noopener" onclick="event.stopPropagation();">Instagram HD →</a>
+            <div class="video-actions">
+              <button type="button" class="video-link video-watch" data-play data-i18n="btnWatch">▶ Watch video</button>
+              <span class="video-link video-spec" data-i18n="btnSpecs">View specs →</span>
+            </div>
           </div>
         </article>
       </div>
@@ -1180,7 +1305,8 @@ footer {
           <li><span class="info-k" data-i18n="kName">Company</span><span class="info-v notranslate" translate="no">SANHO MEDICO (산호메디코)</span></li>
           <li><span class="info-k" data-i18n="kRep">Representative</span><span class="info-v">Jinwhan Moon</span></li>
           <li><span class="info-k" data-i18n="kEst">Established</span><span class="info-v">April 1, 2011</span></li>
-          <li><span class="info-k" data-i18n="kAddr">Location</span><span class="info-v">Republic of Korea</span></li>
+          <li><span class="info-k" data-i18n="kAddr">Location</span><span class="info-v">Gyeonggi-do, Republic of Korea</span></li>
+          <li><span class="info-k" data-i18n="kPhone">Representative Phone</span><span class="info-v"><a href="tel:+82263398777">+82-2-6339-8777</a></span></li>
           <li><span class="info-k" data-i18n="kEmail">Export Email</span><span class="info-v">sales@sanhomedico.com</span></li>
         </ul>
       </div>
@@ -1242,9 +1368,20 @@ footer {
       <a href="https://www.instagram.com/sanhomedico/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;"><img src="img/instagram.png" alt="Instagram" style="width:16px;height:16px;border-radius:4px;display:block;"><span style="text-decoration:underline;">@sanhomedico</span></a>
     </div>
     <p class="legal-note" data-i18n="legalNote">All products are for professional aesthetic cosmetic care only, not medical treatment. Local import compliance is the responsibility of the importing partner.</p>
-    <p class="legal-note" style="margin-top: 4px;">© 2026 SANHO MEDICO. All rights reserved.</p>
+    <p class="legal-note" style="margin-top: 4px;">© 2027 SANHO MEDICO. All rights reserved.</p>
   </div>
 </footer>
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+  <div class="video-modal-card" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">✕</button>
+    <video id="videoModalPlayer" controls playsinline preload="metadata"></video>
+    <div class="video-modal-bar">
+      <span class="video-modal-title" id="videoModalTitle"></span>
+      <button type="button" class="video-modal-specs" id="videoModalSpecs" data-i18n="btnSpecs">View specs →</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const I18N = {
@@ -1265,17 +1402,17 @@ const I18N = {
     fltDevice: "RF Device",
     fltOpus: "ORGAN OPUS",
     badgeOpus: "Made to Order",
-    pOpus01: "ORGAN OPUS Op.01 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 6 ml × 10 vial format for clinic finishing and retail ritual. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus02: "ORGAN OPUS Op.02 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 800 ml professional cabin-size format for body and facial care. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus03: "ORGAN OPUS Op.03 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 30 ml serum format for daily repair care. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus04: "ORGAN OPUS Op.04 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 40 ml daily sun care format with tone-up positioning. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus05: "ORGAN OPUS Op.05 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 200 ml soothing gel format for post-care comfort. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus06: "ORGAN OPUS Op.06 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 50 ml tinted balm format for post-care tone coverage. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus07: "ORGAN OPUS Op.07 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 80 g peel-off pack format for intensive glow care. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus08: "ORGAN OPUS Op.08 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 60 g wrapping pack format for volume and firmness care. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus09: "ORGAN OPUS Op.09 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 150 ml all-in-one gel cleanser format for daily and pre-care cleansing. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus10: "ORGAN OPUS Op.10 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 200 ml foaming cleanser format for gentle daily cleansing. Specifications and sample terms are confirmed upon B2B inquiry.",
-    pOpus11: "ORGAN OPUS Op.11 · SANHO MEDICO private-label, made-to-order product concept for B2B ODM. 80 ml fine-mist format for quick hydration and finish. Specifications and sample terms are confirmed upon B2B inquiry.",
+    pOpus01: "Recommended skin type: all skin types, especially dry and dull skin · Key point: light, fast-absorbing cell elixir ampoule in a 6 ml × 10-vial clinic pack for finishing care and daily ritual · MOQ & lead time confirmed per order",
+    pOpus02: "Recommended skin type: all skin types, especially dry and tight-feeling skin · Key point: 800 ml cabin-size cream with a rich, smooth glide for RF, thermo device and massage sessions on the face and body · MOQ & lead time confirmed per order",
+    pOpus03: "Recommended skin type: dry skin and skin that feels easily irritated · Key point: daily 30 ml repair serum with a silky, lightweight finish for comfortable hydration · MOQ & lead time confirmed per order",
+    pOpus04: "Recommended skin type: all skin types, especially dull or uneven tone · Key point: light, non-sticky 40 ml daily sun cream with a natural radiant tone-up finish · MOQ & lead time confirmed per order",
+    pOpus05: "Recommended skin type: dry, sensitive or heat-stressed skin after care · Key point: fresh 200 ml soothing gel that cools and hydrates tired skin after aesthetic care · MOQ & lead time confirmed per order",
+    pOpus06: "Recommended skin type: dry skin with uneven tone that needs light coverage · Key point: 50 ml tinted balm that blends moisture with light coverage for a comfortable post-care finish · MOQ & lead time confirmed per order",
+    pOpus07: "Recommended skin type: dull, dry skin that needs a glow boost · Key point: 80 g peel-off glow mask that leaves skin smooth and dewy · MOQ & lead time confirmed per order",
+    pOpus08: "Recommended skin type: skin that looks dry and lacks firmness or volume · Key point: 60 g wrapping pack for a plump, glossy and deeply moisturized finish · MOQ & lead time confirmed per order",
+    pOpus09: "Recommended skin type: all skin types, including oily and combination skin · Key point: 150 ml all-in-one gel pump cleanser for pre-treatment and daily cleansing without tightness · MOQ & lead time confirmed per order",
+    pOpus10: "Recommended skin type: all skin types, especially combination to oily skin · Key point: 200 ml fine-foam cleanser that leaves skin clean, hydrated and comfortable · MOQ & lead time confirmed per order",
+    pOpus11: "Recommended skin type: all skin types, especially dry skin needing a quick moisture boost · Key point: 80 ml fine-spray milky mist for quick hydration and a radiant finish before or after care · MOQ & lead time confirmed per order",
     badgeCore: "Export Line",
     badgeRF: "For RF Devices",
     badgeLaser: "For Laser Devices",
@@ -1291,7 +1428,9 @@ const I18N = {
     btnInquireItem: "Inquire B2B",
     btnDetails: "Details",
     vidTitle: "Demo Videos & Usage Protocols",
-    vidDesc: "Tap any video card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.",
+    vidDesc: "Tap ▶ to play a demo video in a pop-up, or tap the card to open its full product detail page with ingredients, step-by-step usage, and regulatory notes.",
+    btnWatch: "▶ Watch video",
+    btnSpecs: "View specs →",
     vSubMat: "800 ml · RF & massage base cream protocol",
     vSubCar: "80 ml · Nd:YAG carbon peel base protocol",
     vSubVen: "6 ml × 5 · Plant callus culture ampoule",
@@ -1309,6 +1448,7 @@ const I18N = {
     kRep: "Representative",
     kEst: "Established",
     kAddr: "Location",
+    kPhone: "Representative Phone",
     kEmail: "Export Email",
     inqTitle: "B2B Export Inquiry",
     inqDesc: "Build your email inquiry below and send directly to our export desk.",
@@ -1338,17 +1478,17 @@ const I18N = {
     fltDevice: "Equipo RF",
     fltOpus: "ORGAN OPUS",
     badgeOpus: "Bajo Pedido",
-    pOpus01: "ORGAN OPUS Op.01 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato de 6 ml × 10 viales para acabado en cabina y venta al detalle. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus02: "ORGAN OPUS Op.02 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato profesional de cabina de 800 ml para cuidado facial y corporal. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus03: "ORGAN OPUS Op.03 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato sérum de 30 ml para cuidado reparador diario. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus04: "ORGAN OPUS Op.04 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato de protección solar diaria de 40 ml con enfoque tone-up. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus05: "ORGAN OPUS Op.05 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato gel calmante de 200 ml para confort después del cuidado. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus06: "ORGAN OPUS Op.06 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato bálsamo con color de 50 ml para cubrir el tono después del cuidado. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus07: "ORGAN OPUS Op.07 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato mascarilla peel-off de 80 g para cuidado intensivo de luminosidad. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus08: "ORGAN OPUS Op.08 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato mascarilla envolvente de 60 g para cuidado de volumen y firmeza. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus09: "ORGAN OPUS Op.09 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato gel limpiador todo en uno de 150 ml para limpieza diaria y previa. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus10: "ORGAN OPUS Op.10 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato espuma limpiadora de 200 ml para limpieza diaria suave. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
-    pOpus11: "ORGAN OPUS Op.11 · Concepto de producto de marca privada y fabricación bajo pedido de SANHO MEDICO para ODM B2B. Formato bruma fina de 80 ml para hidratación rápida y acabado. Especificaciones y condiciones de muestra se confirman al consultar en B2B.",
+    pOpus01: "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca y apagada · Punto clave: ampolla ligera de elixir celular de rápida absorción en formato de 6 ml × 10 viales para acabado en cabina y ritual diario · MOQ y plazo a confirmar según pedido",
+    pOpus02: "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca y con sensación de tirantez · Punto clave: crema de cabina de 800 ml con deslizamiento rico y suave para sesiones de RF, aparatos térmicos y masaje facial y corporal · MOQ y plazo a confirmar según pedido",
+    pOpus03: "Tipo de piel recomendado: piel seca y piel que se irrita con facilidad · Punto clave: sérum reparador diario de 30 ml con acabado sedoso y ligero para una hidratación confortable · MOQ y plazo a confirmar según pedido",
+    pOpus04: "Tipo de piel recomendado: todo tipo de piel, especialmente de tono apagado o desigual · Punto clave: crema solar diaria de 40 ml, ligera y no pegajosa, con acabado tone-up de luminosidad natural · MOQ y plazo a confirmar según pedido",
+    pOpus05: "Tipo de piel recomendado: piel seca, sensible o con sensación de calor tras el cuidado · Punto clave: gel calmante fresco de 200 ml que refresca e hidrata la piel cansada después del cuidado estético · MOQ y plazo a confirmar según pedido",
+    pOpus06: "Tipo de piel recomendado: piel seca de tono desigual que necesita una cobertura ligera · Punto clave: bálsamo con color de 50 ml que combina hidratación y cobertura ligera para un acabado cómodo después del cuidado · MOQ y plazo a confirmar según pedido",
+    pOpus07: "Tipo de piel recomendado: piel apagada y seca que necesita un impulso de luminosidad · Punto clave: mascarilla peel-off luminosa de 80 g que deja la piel suave y con brillo · MOQ y plazo a confirmar según pedido",
+    pOpus08: "Tipo de piel recomendado: piel que se ve seca y sin firmeza ni volumen · Punto clave: mascarilla envolvente de 60 g para un acabado rollizo, brillante y profundamente hidratado · MOQ y plazo a confirmar según pedido",
+    pOpus09: "Tipo de piel recomendado: todo tipo de piel, incluidas la grasa y la mixta · Punto clave: gel limpiador todo en uno de 150 ml con dosificador para limpieza previa al tratamiento y diaria sin sensación de tirantez · MOQ y plazo a confirmar según pedido",
+    pOpus10: "Tipo de piel recomendado: todo tipo de piel, especialmente mixta a grasa · Punto clave: espuma limpiadora de 200 ml que deja la piel limpia, hidratada y cómoda · MOQ y plazo a confirmar según pedido",
+    pOpus11: "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca que necesita un impulso de hidratación rápido · Punto clave: bruma lechosa de 80 ml de spray fino para hidratación rápida y un acabado luminoso antes o después del cuidado · MOQ y plazo a confirmar según pedido",
     badgeCore: "Línea de Exportación",
     badgeRF: "Para Equipos RF",
     badgeLaser: "Para Láser",
@@ -1364,7 +1504,9 @@ const I18N = {
     btnInquireItem: "Info B2B",
     btnDetails: "Ver Detalles",
     vidTitle: "Videos Demo y Protocolos de Uso",
-    vidDesc: "Toque cualquier video para abrir la página de detalle con ingredientes, modo de uso y notas regulatorias.",
+    vidDesc: "Toque ▶ para reproducir el video demo en una ventana emergente, o toque la tarjeta para abrir la página de detalle con ingredientes, modo de uso y notas regulatorias.",
+    btnWatch: "▶ Ver video",
+    btnSpecs: "Ver detalles →",
     vSubMat: "800 ml · Protocolo de crema base RF",
     vSubCar: "80 ml · Protocolo base láser Nd:YAG",
     vSubVen: "6 ml × 5 · Ampolla de cultivo vegetal",
@@ -1382,6 +1524,7 @@ const I18N = {
     kRep: "Representante",
     kEst: "Fundación",
     kAddr: "Ubicación",
+    kPhone: "Teléfono",
     kEmail: "Correo Exportación",
     inqTitle: "Consulta de Exportación B2B",
     inqDesc: "Prepare su consulta y envíela directamente a nuestro correo comercial.",
@@ -1411,17 +1554,17 @@ const I18N = {
     fltDevice: "RF 기기",
     fltOpus: "오르간 오퍼스",
     badgeOpus: "주문 생산 · ODM",
-    pOpus01: "ORGAN OPUS Op.01 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 클리닉 마무리와 리테일용 6 ml × 10 바이알 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus02: "ORGAN OPUS Op.02 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 전문가용 대용량 800 ml 포맷으로 얼굴·바디 케어에 적합. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus03: "ORGAN OPUS Op.03 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 데일리 리페어 케어를 위한 30 ml 세럼 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus04: "ORGAN OPUS Op.04 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 톤업 콘셉트의 40 ml 데일리 선 케어 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus05: "ORGAN OPUS Op.05 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 관리 후 진정 케어를 위한 200 ml 수딩 겔 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus06: "ORGAN OPUS Op.06 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 관리 후 피부톤 커버를 위한 50 ml 틴티드 밤 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus07: "ORGAN OPUS Op.07 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 집중 광채 케어를 위한 80 g 필오프 팩 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus08: "ORGAN OPUS Op.08 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 탄력·볼륨 케어를 위한 60 g 랩핑 팩 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus09: "ORGAN OPUS Op.09 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 데일리 및 관리 전 세안용 150 ml 올인원 젤 클렌저 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus10: "ORGAN OPUS Op.10 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 순한 데일리 클렌징을 위한 200 ml 폼 클렌저 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
-    pOpus11: "ORGAN OPUS Op.11 · 산호메디코의 주문 생산 프라이빗 라벨 제품 콘셉트(해외 B2B ODM 대응). 간편한 수분 공급과 마무리를 위한 80 ml 미스트 포맷. 상세 규격과 샘플 조건은 B2B 문의 시 안내합니다.",
+    pOpus01: "추천 피부타입: 모든 피부, 특히 건조하고 칙칙한 피부 · 핵심 포인트: 클리닉 마무리와 데일리 리추얼에 좋은 가볍고 빠르게 흡수되는 6 ml × 10 바이알 셀 엘릭서 앰플 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus02: "추천 피부타입: 모든 피부, 특히 건조하고 당김이 느껴지는 피부 · 핵심 포인트: 얼굴·바디 RF, 온열 기기, 마사지 관리에 풍성하고 매끄러운 슬라이딩을 주는 800 ml 전문가용 대용량 크림 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus03: "추천 피부타입: 건조한 피부, 쉽게 예민해지는 피부 · 핵심 포인트: 부드럽고 가벼운 마무리로 편안하게 수분을 주는 데일리 30 ml 리페어 세럼 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus04: "추천 피부타입: 모든 피부, 특히 칙칙하거나 톤이 고르지 않은 피부 · 핵심 포인트: 끈적임 없이 산뜻하게 발리고 자연스러운 톤업 광채를 주는 40 ml 데일리 선크림 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus05: "추천 피부타입: 관리 후 건조하고 예민하거나 열감이 느껴지는 피부 · 핵심 포인트: 에스테틱 관리 후 지친 피부를 시원하게 진정시키고 수분을 더하는 200 ml 수딩 겔 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus06: "추천 피부타입: 톤이 고르지 않아 가벼운 커버가 필요한 건조한 피부 · 핵심 포인트: 보습과 가벼운 커버를 함께 담아 관리 후 편안하게 마무리하는 50 ml 틴티드 밤 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus07: "추천 피부타입: 광채가 필요한 칙칙하고 건조한 피부 · 핵심 포인트: 매끄럽고 물광 있는 피부로 마무리하는 80 g 필오프 광채 팩 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus08: "추천 피부타입: 건조하고 탄력·볼륨이 부족해 보이는 피부 · 핵심 포인트: 피부를 탱탱하고 윤기 있게, 깊이 보습해 주는 60 g 랩핑 팩 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus09: "추천 피부타입: 모든 피부, 특히 지성·복합성 피부 · 핵심 포인트: 관리 전 세안과 데일리 세안에 두루 쓰는, 당김 없는 150 ml 올인원 젤 펌프 클렌저 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus10: "추천 피부타입: 모든 피부, 특히 복합성~지성 피부 · 핵심 포인트: 깨끗하게 씻겨내면서도 피부를 촉촉하고 편안하게 남기는 200 ml 폼 클렌저 · 최소 주문 수량·납기는 주문별 협의",
+    pOpus11: "추천 피부타입: 모든 피부, 특히 빠른 수분 보충이 필요한 건조한 피부 · 핵심 포인트: 관리 전후 간편하게 수분을 채우고 윤기 있는 마무리를 주는 80 ml 미세 분사 밀키 미스트 · 최소 주문 수량·납기는 주문별 협의",
     badgeCore: "수출 품목",
     badgeRF: "고주파 전용",
     badgeLaser: "레이저 전용",
@@ -1435,7 +1578,9 @@ const I18N = {
     pVital: "5종 펩타이드·나이아신아마이드·아데노신·히알루론산과 배양액을 담은 고농축 집중 케어 앰플입니다. 탄력·보습·윤기를 채우는 전문 에스테틱 라인입니다.",
     pVitalNote: "",
     vidTitle: "시연 영상 및 사용 프로토콜",
-    vidDesc: "영상 카드를 누르면 성분·사용법·규제 안내가 담긴 상세 페이지가 열립니다.",
+    vidDesc: "▶ 버튼을 누르면 팝업에서 시연 영상을 바로 재생하고, 카드를 누르면 성분·사용법·규제 안내가 담긴 상세 페이지가 열립니다.",
+    btnWatch: "▶ 영상 보기",
+    btnSpecs: "상세 보기 →",
     vSubMat: "800 ml · 고주파 및 마사지 베이스 크림 프로토콜",
     vSubCar: "80 ml · Nd:YAG 레이저 카본 필링 베이스 프로토콜",
     vSubVen: "6 ml × 5 · 식물 캘러스 배양 앰플",
@@ -1455,6 +1600,7 @@ const I18N = {
     kRep: "대표자",
     kEst: "개업일",
     kAddr: "지역",
+    kPhone: "대표 전화",
     kEmail: "수출 이메일",
     inqTitle: "B2B 수출 문의",
     inqDesc: "아래 내용을 선택해 바로 이메일 문의를 작성하실 수 있습니다.",
@@ -1761,51 +1907,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.01 Cell Elixir Ampoule",
     spec: "6 ml × 10 vials · Op.01 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.01 Cell Elixir Ampoule is presented in a 6 ml × 10 vials format — 6 ml × 10 vial format for clinic finishing and retail ritual. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.01 Cell Elixir Ampoule se presenta en formato de 6 ml × 10 vials — Formato de 6 ml × 10 viales para acabado en cabina y venta al detalle. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.01 Cell Elixir Ampoule — 6 ml × 10 vials 포맷의 콘셉트 제품입니다. 클리닉 마무리와 리테일용 6 ml × 10 바이알 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.01 Cell Elixir Ampoule is a light, fast-absorbing cell elixir ampoule in a 6 ml × 10-vial clinic pack. Recommended for all skin types, especially dry and dull skin, it fits the finishing step of professional aesthetic care and the daily home ritual. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.01 Cell Elixir Ampoule es una ampolla ligera de elixir celular de rápida absorción en formato de 6 ml × 10 viales para cabina. Recomendada para todo tipo de piel, especialmente piel seca y apagada, encaja en el paso final del cuidado estético profesional y en el ritual diario en casa. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.01 Cell Elixir Ampoule은 가볍고 빠르게 흡수되는 셀 엘릭서 앰플로, 6 ml × 10 바이알 클리닉 팩 구성입니다. 모든 피부에 적합하며 특히 건조하고 칙칙한 피부에 추천하고, 전문 에스테틱 관리의 마무리 단계와 데일리 홈 리추얼에 잘 어울립니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.01 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 6 ml × 10 vials — 6 ml × 10 vial format for clinic finishing and retail ritual.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 6 ml × 10 vials — cell elixir ampoule for clinic finishing and daily home ritual",
+          "Recommended skin type: all skin types, especially dry and dull skin",
+          "Key point: light, fast-absorbing cell elixir ampoule in a 6 ml × 10-vial clinic pack for finishing care and daily ritual",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.01 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 6 ml × 10 vials — Formato de 6 ml × 10 viales para acabado en cabina y venta al detalle.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 6 ml × 10 vials — ampolla de elixir celular para acabado en cabina y ritual diario en casa",
+          "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca y apagada",
+          "Punto clave: ampolla ligera de elixir celular de rápida absorción en formato de 6 ml × 10 viales para acabado en cabina y ritual diario",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.01 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 6 ml × 10 vials — 클리닉 마무리와 리테일용 6 ml × 10 바이알 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 6 ml × 10 vials — 클리닉 마무리와 데일리 홈 리추얼용 셀 엘릭서 앰플",
+          "추천 피부타입: 모든 피부, 특히 건조하고 칙칙한 피부",
+          "핵심 포인트: 클리닉 마무리와 데일리 리추얼에 좋은 가볍고 빠르게 흡수되는 6 ml × 10 바이알 셀 엘릭서 앰플",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "After cleansing and toning, apply an appropriate amount of Cell Elixir Ampoule evenly to the face and neck.",
+          "Pat gently until absorbed, then follow with cream if needed.",
+          "Use as the finishing ampoule in clinic care or in the morning and evening routine.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Después de limpiar y tonificar, aplique una cantidad adecuada de Cell Elixir Ampoule de forma uniforme en rostro y cuello.",
+          "Presione suavemente hasta absorber y continúe con crema si es necesario.",
+          "Use como ampolla final en cabina o en la rutina de mañana y noche.",
+          "Las indicaciones finales siguen la etiqueta del producto de marca privada aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "클렌징·토닝 후 Cell Elixir Ampoule을 적당량 덜어 얼굴과 목에 균일하게 펴 바릅니다.",
+          "가볍게 두드려 흡수시킨 뒤 필요하면 크림을 덧바릅니다.",
+          "클리닉 관리의 마무리 앰플 또는 아침·저녁 홈케어에 사용합니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -1822,51 +1968,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.02 Thermo Therapy Cream",
     spec: "800 ml · Op.02 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.02 Thermo Therapy Cream is presented in a 800 ml format — 800 ml professional cabin-size format for body and facial care. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.02 Thermo Therapy Cream se presenta en formato de 800 ml — Formato profesional de cabina de 800 ml para cuidado facial y corporal. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.02 Thermo Therapy Cream — 800 ml 포맷의 콘셉트 제품입니다. 전문가용 대용량 800 ml 포맷으로 얼굴·바디 케어에 적합. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.02 Thermo Therapy Cream is a rich professional cream in an 800 ml cabin size, designed as a smooth-glide base for RF, thermo device and massage sessions on the face and body. Recommended for all skin types, especially skin that feels dry and tight, it spreads evenly and keeps its glide through long treatments. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.02 Thermo Therapy Cream es una crema profesional densa de cabina de 800 ml, diseñada como base de deslizamiento suave para sesiones de RF, aparatos térmicos y masaje facial y corporal. Recomendada para todo tipo de piel, especialmente piel seca y con sensación de tirantez, se extiende de forma uniforme y mantiene el deslizamiento durante tratamientos largos. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.02 Thermo Therapy Cream은 얼굴·바디 RF, 온열 기기, 마사지 관리 시 부드러운 슬라이딩 베이스로 쓰이는 800 ml 전문가용 대용량 크림입니다. 모든 피부에 적합하며 특히 건조하고 당김이 느껴지는 피부에 추천하고, 도톰하게 펴 발라도 오랜 관리 내내 매끄러운 슬라이딩을 유지합니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.02 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 800 ml — 800 ml professional cabin-size format for body and facial care.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 800 ml — professional cabin-size cream for RF, thermo device and massage care",
+          "Recommended skin type: all skin types, especially dry and tight-feeling skin",
+          "Key point: 800 ml cabin-size cream with a rich, smooth glide for RF, thermo device and massage sessions on the face and body",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.02 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 800 ml — Formato profesional de cabina de 800 ml para cuidado facial y corporal.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 800 ml — crema profesional de cabina para cuidado con RF, aparatos térmicos y masaje",
+          "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca y con sensación de tirantez",
+          "Punto clave: crema de cabina de 800 ml con deslizamiento rico y suave para sesiones de RF, aparatos térmicos y masaje facial y corporal",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.02 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 800 ml — 전문가용 대용량 800 ml 포맷으로 얼굴·바디 케어에 적합.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 800 ml — RF, 온열 기기, 마사지 관리를 위한 전문가용 대용량 크림",
+          "추천 피부타입: 모든 피부, 특히 건조하고 당김이 느껴지는 피부",
+          "핵심 포인트: 얼굴·바디 RF, 온열 기기, 마사지 관리에 풍성하고 매끄러운 슬라이딩을 주는 800 ml 전문가용 대용량 크림",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "Cleanse and prepare the treatment area.",
+          "Apply an even, generous layer of Thermo Therapy Cream over the face or body area.",
+          "Perform RF, thermo device or massage strokes with continuous, smooth glide.",
+          "Remove excess cream with a towel or cleanser after the session."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Limpie y prepare la zona a tratar.",
+          "Aplique una capa uniforme y generosa de Thermo Therapy Cream en rostro o cuerpo.",
+          "Realice los pases con RF, aparato térmico o masaje manteniendo un deslizamiento continuo.",
+          "Retire el exceso de crema con una toalla o limpiador al terminar la sesión."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "시술 부위를 클렌징하고 정돈합니다.",
+          "Thermo Therapy Cream을 얼굴 또는 바디에 도톰하고 균일하게 도포합니다.",
+          "RF, 온열 기기, 마사지 스트로크를 부드럽게 이어가며 슬라이딩을 유지합니다.",
+          "관리 후 남은 크림은 타월이나 클렌저로 정리합니다."
         ]
     },
     note: {
@@ -1883,51 +2029,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.03 Repair Serum",
     spec: "30 ml · Op.03 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.03 Repair Serum is presented in a 30 ml format — 30 ml serum format for daily repair care. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.03 Repair Serum se presenta en formato de 30 ml — Formato sérum de 30 ml para cuidado reparador diario. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.03 Repair Serum — 30 ml 포맷의 콘셉트 제품입니다. 데일리 리페어 케어를 위한 30 ml 세럼 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.03 Repair Serum is a daily 30 ml serum with a silky, lightweight finish that layers comfortably under cream. Recommended for dry skin and skin that feels easily irritated, it keeps the routine simple for both morning and evening care. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.03 Repair Serum es un sérum diario de 30 ml con acabado sedoso y ligero que se integra con comodidad bajo la crema. Recomendado para piel seca y piel que se irrita con facilidad, simplifica la rutina tanto de mañana como de noche. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.03 Repair Serum은 부드럽고 가벼운 마무리의 데일리 30 ml 세럼으로, 크림 아래에 편안하게 겹쳐 발립니다. 건조한 피부와 쉽게 예민해지는 피부에 추천하며, 아침·저녁 루틴을 간결하게 유지해 줍니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.03 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 30 ml — 30 ml serum format for daily repair care.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 30 ml — daily repair serum for morning and evening care",
+          "Recommended skin type: dry skin and skin that feels easily irritated",
+          "Key point: daily 30 ml repair serum with a silky, lightweight finish for comfortable hydration",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.03 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 30 ml — Formato sérum de 30 ml para cuidado reparador diario.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 30 ml — sérum reparador diario para el cuidado de mañana y noche",
+          "Tipo de piel recomendado: piel seca y piel que se irrita con facilidad",
+          "Punto clave: sérum reparador diario de 30 ml con acabado sedoso y ligero para una hidratación confortable",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.03 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 30 ml — 데일리 리페어 케어를 위한 30 ml 세럼 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 30 ml — 아침·저녁 데일리 케어용 리페어 세럼",
+          "추천 피부타입: 건조한 피부, 쉽게 예민해지는 피부",
+          "핵심 포인트: 부드럽고 가벼운 마무리로 편안하게 수분을 주는 데일리 30 ml 리페어 세럼",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "After cleansing and toning, apply an appropriate amount of Repair Serum to the face and neck.",
+          "Spread gently along the skin texture and pat until absorbed.",
+          "Follow with cream to seal in moisture.",
+          "Use morning and evening; final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Después de limpiar y tonificar, aplique una cantidad adecuada de Repair Serum en rostro y cuello.",
+          "Extienda suavemente siguiendo la textura de la piel y presione hasta absorber.",
+          "Continúe con crema para sellar la hidratación.",
+          "Use por la mañana y por la noche; las indicaciones finales siguen la etiqueta aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "클렌징·토닝 후 Repair Serum을 적당량 덜어 얼굴과 목에 발라 줍니다.",
+          "피부 결을 따라 부드럽게 펴고 흡수될 때까지 두드립니다.",
+          "수분을 마무리하도록 크림을 덧바릅니다.",
+          "아침·저녁에 사용하며, 최종 사용 방법은 승인된 프라이빗 라벨 표기를 따릅니다."
         ]
     },
     note: {
@@ -1944,51 +2090,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.04 Tone Up Sun Cream",
     spec: "40 ml · Op.04 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.04 Tone Up Sun Cream is presented in a 40 ml format — 40 ml daily sun care format with tone-up positioning. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.04 Tone Up Sun Cream se presenta en formato de 40 ml — Formato de protección solar diaria de 40 ml con enfoque tone-up. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.04 Tone Up Sun Cream — 40 ml 포맷의 콘셉트 제품입니다. 톤업 콘셉트의 40 ml 데일리 선 케어 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.04 Tone Up Sun Cream is a light, non-sticky daily sun cream in a 40 ml tube with a natural radiant tone-up finish. Recommended for all skin types, especially dull or uneven tone, it works as the last step of morning skincare and as a light makeup base. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.04 Tone Up Sun Cream es una crema solar diaria de 40 ml, ligera y no pegajosa, con acabado tone-up de luminosidad natural. Recomendada para todo tipo de piel, especialmente de tono apagado o desigual, funciona como último paso del cuidado matutino y como base de maquillaje ligera. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.04 Tone Up Sun Cream은 끈적임 없이 산뜻하게 발리는 40 ml 데일리 선크림으로, 자연스러운 톤업 광채로 마무리해 줍니다. 모든 피부에 적합하며 특히 칙칙하거나 톤이 고르지 않은 피부에 추천하고, 아침 스킨케어의 마지막 단계이자 가벼운 메이크업 베이스로 쓰기 좋습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.04 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 40 ml — 40 ml daily sun care format with tone-up positioning.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 40 ml — daily sun cream with a natural tone-up finish",
+          "Recommended skin type: all skin types, especially dull or uneven tone",
+          "Key point: light, non-sticky 40 ml daily sun cream with a natural radiant tone-up finish",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.04 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 40 ml — Formato de protección solar diaria de 40 ml con enfoque tone-up.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 40 ml — crema solar diaria con acabado tone-up natural",
+          "Tipo de piel recomendado: todo tipo de piel, especialmente de tono apagado o desigual",
+          "Punto clave: crema solar diaria de 40 ml, ligera y no pegajosa, con acabado tone-up de luminosidad natural",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.04 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 40 ml — 톤업 콘셉트의 40 ml 데일리 선 케어 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 40 ml — 자연스러운 톤업 마무리의 데일리 선크림",
+          "추천 피부타입: 모든 피부, 특히 칙칙하거나 톤이 고르지 않은 피부",
+          "핵심 포인트: 끈적임 없이 산뜻하게 발리고 자연스러운 톤업 광채를 주는 40 ml 데일리 선크림",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "At the last step of morning skincare, take an appropriate amount and spread evenly over the face and neck.",
+          "Layer over serum and cream and pat lightly for a natural tone-up finish.",
+          "Reapply during extended sun exposure.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Como último paso del cuidado matutino, tome una cantidad adecuada y extienda de forma uniforme en rostro y cuello.",
+          "Aplique sobre sérum y crema y presione ligeramente para un acabado tone-up natural.",
+          "Reaplique durante exposición prolongada al sol.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "아침 스킨케어의 마지막 단계에서 적당량을 덜어 얼굴과 목에 균일하게 폅니다.",
+          "세럼·크림 위에 덧발라 가볍게 두드리면 자연스러운 톤업 마무리가 됩니다.",
+          "야외 활동이 길면 수시로 덧발라 줍니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2005,51 +2151,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.05 Soothing Recovery Gel",
     spec: "200 ml · Op.05 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.05 Soothing Recovery Gel is presented in a 200 ml format — 200 ml soothing gel format for post-care comfort. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.05 Soothing Recovery Gel se presenta en formato de 200 ml — Formato gel calmante de 200 ml para confort después del cuidado. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.05 Soothing Recovery Gel — 200 ml 포맷의 콘셉트 제품입니다. 관리 후 진정 케어를 위한 200 ml 수딩 겔 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.05 Soothing Recovery Gel is a fresh 200 ml gel that cools and hydrates tired skin after aesthetic care. Recommended for dry, sensitive or heat-stressed skin, it can be used at the end of a clinic session or chilled at home for a quick soothing refresh. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.05 Soothing Recovery Gel es un gel fresco de 200 ml que refresca e hidrata la piel cansada después del cuidado estético. Recomendado para piel seca, sensible o con sensación de calor tras el cuidado, puede usarse al final de la sesión en cabina o refrigerado en casa para un refresco calmante rápido. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.05 Soothing Recovery Gel은 에스테틱 관리 후 지친 피부를 시원하게 진정시키고 수분을 더하는 200 ml 겔입니다. 관리 후 건조하고 예민하거나 열감이 느껴지는 피부에 추천하며, 클리닉 관리 마무리 또는 집에서 차갑게 사용해 간편하게 리프레시할 수 있습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.05 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 200 ml — 200 ml soothing gel format for post-care comfort.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 200 ml — soothing gel for post-care comfort and daily refreshing care",
+          "Recommended skin type: dry, sensitive or heat-stressed skin after care",
+          "Key point: fresh 200 ml soothing gel that cools and hydrates tired skin after aesthetic care",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.05 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 200 ml — Formato gel calmante de 200 ml para confort después del cuidado.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 200 ml — gel calmante para confort después del cuidado y uso refrescante diario",
+          "Tipo de piel recomendado: piel seca, sensible o con sensación de calor tras el cuidado",
+          "Punto clave: gel calmante fresco de 200 ml que refresca e hidrata la piel cansada después del cuidado estético",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.05 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 200 ml — 관리 후 진정 케어를 위한 200 ml 수딩 겔 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 200 ml — 관리 후 진정과 데일리 리프레시에 쓰는 수딩 겔",
+          "추천 피부타입: 관리 후 건조하고 예민하거나 열감이 느껴지는 피부",
+          "핵심 포인트: 에스테틱 관리 후 지친 피부를 시원하게 진정시키고 수분을 더하는 200 ml 수딩 겔",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "After care or whenever the skin feels warm, take an appropriate amount of Soothing Recovery Gel.",
+          "Spread evenly over the face, neck or body area that needs comfort.",
+          "Leave on, or chill briefly before use for an extra cooling feel.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Después del cuidado o cuando la piel sienta calor, tome una cantidad adecuada de Soothing Recovery Gel.",
+          "Extienda de forma uniforme en rostro, cuello o cuerpo.",
+          "Deje actuar o refrigere brevemente antes de usar para una sensación más fresca.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "관리 후 피부가 따뜻하게 느껴질 때 Soothing Recovery Gel을 적당량 덜어 냅니다.",
+          "얼굴, 목 또는 편안함이 필요한 부위에 균일하게 펴 바릅니다.",
+          "그대로 두거나, 냉장 보관해 두었다가 사용하면 더욱 시원합니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2066,51 +2212,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.06 Tinted Recovery Balm",
     spec: "50 ml · Op.06 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.06 Tinted Recovery Balm is presented in a 50 ml format — 50 ml tinted balm format for post-care tone coverage. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.06 Tinted Recovery Balm se presenta en formato de 50 ml — Formato bálsamo con color de 50 ml para cubrir el tono después del cuidado. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.06 Tinted Recovery Balm — 50 ml 포맷의 콘셉트 제품입니다. 관리 후 피부톤 커버를 위한 50 ml 틴티드 밤 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.06 Tinted Recovery Balm is a 50 ml tinted balm that blends moisture with light tone coverage. Recommended for dry skin with uneven tone, it helps skin look even and comfortable after aesthetic care or as a daily tinted finish. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.06 Tinted Recovery Balm es un bálsamo con color de 50 ml que combina hidratación y cobertura ligera. Recomendado para piel seca de tono desigual, ayuda a que la piel se vea uniforme y cómoda después del cuidado estético o como acabado diario. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.06 Tinted Recovery Balm은 보습과 가벼운 톤 커버를 함께 담은 50 ml 틴티드 밤입니다. 톤이 고르지 않아 가벼운 커버가 필요한 건조한 피부에 추천하며, 에스테틱 관리 후 피부를 균일하고 편안해 보이게 마무리하고 데일리 틴티드 마무리로도 좋습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.06 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 50 ml — 50 ml tinted balm format for post-care tone coverage.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 50 ml — tinted balm for post-care tone coverage and daily finish",
+          "Recommended skin type: dry skin with uneven tone that needs light coverage",
+          "Key point: 50 ml tinted balm that blends moisture with light coverage for a comfortable post-care finish",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.06 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 50 ml — Formato bálsamo con color de 50 ml para cubrir el tono después del cuidado.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 50 ml — bálsamo con color para cubrir el tono después del cuidado y como acabado diario",
+          "Tipo de piel recomendado: piel seca de tono desigual que necesita una cobertura ligera",
+          "Punto clave: bálsamo con color de 50 ml que combina hidratación y cobertura ligera para un acabado cómodo después del cuidado",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.06 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 50 ml — 관리 후 피부톤 커버를 위한 50 ml 틴티드 밤 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 50 ml — 관리 후 피부톤 커버와 데일리 마무리용 틴티드 밤",
+          "추천 피부타입: 톤이 고르지 않아 가벼운 커버가 필요한 건조한 피부",
+          "핵심 포인트: 보습과 가벼운 커버를 함께 담아 관리 후 편안하게 마무리하는 50 ml 틴티드 밤",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "As the last step of care, take a small amount of Tinted Recovery Balm.",
+          "Apply lightly over the face and blend along the skin texture.",
+          "Layer gradually where more coverage is needed.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Como último paso del cuidado, tome una pequeña cantidad de Tinted Recovery Balm.",
+          "Aplique ligeramente sobre el rostro y extienda siguiendo la textura de la piel.",
+          "Aplique por capas suaves donde se necesite más cobertura.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "관리의 마지막 단계에서 Tinted Recovery Balm을 소량 덜어 냅니다.",
+          "얼굴에 가볍게 펴 바르며 피부 결을 따라 블렌딩합니다.",
+          "커버가 더 필요한 곳은 조금씩 겹쳐 발라 줍니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2127,51 +2273,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.07 Exosome Excellent Pack",
     spec: "80 g · Op.07 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.07 Exosome Excellent Pack is presented in a 80 g format — 80 g peel-off pack format for intensive glow care. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.07 Exosome Excellent Pack se presenta en formato de 80 g — Formato mascarilla peel-off de 80 g para cuidado intensivo de luminosidad. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.07 Exosome Excellent Pack — 80 g 포맷의 콘셉트 제품입니다. 집중 광채 케어를 위한 80 g 필오프 팩 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.07 Exosome Excellent Pack is an 80 g peel-off glow mask for intensive luminosity care. Recommended for dull, dry skin that needs a glow boost, it forms a smooth film and peels off to leave skin looking dewy and radiant. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.07 Exosome Excellent Pack es una mascarilla peel-off luminosa de 80 g para cuidado intensivo de luminosidad. Recomendada para piel apagada y seca que necesita un impulso de luminosidad, forma una película suave que al retirarse deja la piel con aspecto luminoso y jugoso. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.07 Exosome Excellent Pack은 집중 광채 케어를 위한 80 g 필오프 팩입니다. 광채가 필요한 칙칙하고 건조한 피부에 추천하며, 매끄러운 막을 형성해 떼어내면 피부가 물광 나게 마무리됩니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.07 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 80 g — 80 g peel-off pack format for intensive glow care.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 80 g — peel-off glow mask for intensive luminosity care",
+          "Recommended skin type: dull, dry skin that needs a glow boost",
+          "Key point: 80 g peel-off glow mask that leaves skin smooth and dewy",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.07 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 80 g — Formato mascarilla peel-off de 80 g para cuidado intensivo de luminosidad.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 80 g — mascarilla peel-off para cuidado intensivo de luminosidad",
+          "Tipo de piel recomendado: piel apagada y seca que necesita un impulso de luminosidad",
+          "Punto clave: mascarilla peel-off luminosa de 80 g que deja la piel suave y con brillo",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.07 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 80 g — 집중 광채 케어를 위한 80 g 필오프 팩 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 80 g — 집중 광채 케어용 필오프 팩",
+          "추천 피부타입: 광채가 필요한 칙칙하고 건조한 피부",
+          "핵심 포인트: 매끄럽고 물광 있는 피부로 마무리하는 80 g 필오프 광채 팩",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "After cleansing, apply an even layer of Excellent Pack over the face, avoiding the eyes and lips.",
+          "Leave on until the pack dries and forms a film.",
+          "Peel off gently from the edges and pat remaining essence until absorbed.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Después de limpiar, aplique una capa uniforme de Excellent Pack en el rostro, evitando ojos y labios.",
+          "Deje actuar hasta que se seque y forme una película.",
+          "Retire con cuidado desde los bordes y presione el sérum restante hasta absorber.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "클렌징 후 눈가와 입술을 피해 얼굴 전체에 Excellent Pack을 균일하게 도포합니다.",
+          "팩이 말라 막이 형성될 때까지 둔 뒤 떼어냅니다.",
+          "가장자리부터 부드럽게 떼어내고 남은 에센스는 두드려 흡수시킵니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2188,51 +2334,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.08 Collagen Volume Pack",
     spec: "60 g · Op.08 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.08 Collagen Volume Pack is presented in a 60 g format — 60 g wrapping pack format for volume and firmness care. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.08 Collagen Volume Pack se presenta en formato de 60 g — Formato mascarilla envolvente de 60 g para cuidado de volumen y firmeza. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.08 Collagen Volume Pack — 60 g 포맷의 콘셉트 제품입니다. 탄력·볼륨 케어를 위한 60 g 랩핑 팩 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.08 Collagen Volume Pack is a 60 g wrapping pack for a plump, glossy and deeply moisturized finish. Recommended for skin that looks dry and lacks firmness or volume, it wraps the face as a peel-off film mask for intensive care. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.08 Collagen Volume Pack es una mascarilla envolvente de 60 g para un acabado rollizo, brillante y profundamente hidratado. Recomendada para piel que se ve seca y sin firmeza ni volumen, envuelve el rostro como mascarilla de película peel-off para un cuidado intensivo. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.08 Collagen Volume Pack은 피부를 탱탱하고 윤기 있게, 깊이 보습해 주는 60 g 랩핑 팩입니다. 건조하고 탄력·볼륨이 부족해 보이는 피부에 추천하며, 얼굴을 감싸는 필오프 막 팩으로 집중 케어할 수 있습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.08 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 60 g — 60 g wrapping pack format for volume and firmness care.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 60 g — wrapping pack for volume and firmness care",
+          "Recommended skin type: skin that looks dry and lacks firmness or volume",
+          "Key point: 60 g wrapping pack for a plump, glossy and deeply moisturized finish",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.08 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 60 g — Formato mascarilla envolvente de 60 g para cuidado de volumen y firmeza.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 60 g — mascarilla envolvente para cuidado de volumen y firmeza",
+          "Tipo de piel recomendado: piel que se ve seca y sin firmeza ni volumen",
+          "Punto clave: mascarilla envolvente de 60 g para un acabado rollizo, brillante y profundamente hidratado",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.08 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 60 g — 탄력·볼륨 케어를 위한 60 g 랩핑 팩 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 60 g — 탄력·볼륨 케어용 랩핑 팩",
+          "추천 피부타입: 건조하고 탄력·볼륨이 부족해 보이는 피부",
+          "핵심 포인트: 피부를 탱탱하고 윤기 있게, 깊이 보습해 주는 60 g 랩핑 팩",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "After cleansing and toning, apply Collagen Volume Pack evenly over the face, avoiding the eyes and lips.",
+          "Leave on until the wrap dries into a firm film.",
+          "Peel off gently from the lower edge and pat the remaining finish.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Después de limpiar y tonificar, aplique Collagen Volume Pack de forma uniforme en el rostro, evitando ojos y labios.",
+          "Deje actuar hasta que la envoltura se seque y forme una película firme.",
+          "Retire con cuidado desde el borde inferior y presione el acabado restante.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "클렌징·토닝 후 눈가와 입술을 피해 얼굴 전체에 Collagen Volume Pack을 균일하게 도포합니다.",
+          "랩이 말라 단단한 막이 될 때까지 둡니다.",
+          "아래쪽 가장자리부터 부드럽게 떼어내고 남은 마무리는 두드려 흡수시킵니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2249,51 +2395,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.09 All Gel Cleanser",
     spec: "150 ml · Op.09 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.09 All Gel Cleanser is presented in a 150 ml format — 150 ml all-in-one gel cleanser format for daily and pre-care cleansing. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.09 All Gel Cleanser se presenta en formato de 150 ml — Formato gel limpiador todo en uno de 150 ml para limpieza diaria y previa. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.09 All Gel Cleanser — 150 ml 포맷의 콘셉트 제품입니다. 데일리 및 관리 전 세안용 150 ml 올인원 젤 클렌저 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.09 All Gel Cleanser is a 150 ml all-in-one gel cleanser in a pump bottle for pre-treatment and daily cleansing. Recommended for all skin types, including oily and combination skin, it cleanses thoroughly without leaving a tight feeling. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.09 All Gel Cleanser es un gel limpiador todo en uno de 150 ml con dosificador para la limpieza previa al tratamiento y la limpieza diaria. Recomendado para todo tipo de piel, incluidas la grasa y la mixta, limpia a fondo sin dejar sensación de tirantez. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.09 All Gel Cleanser는 관리 전 세안과 데일리 세안에 두루 쓰는 150 ml 올인원 젤 펌프 클렌저입니다. 모든 피부에 적합하며 특히 지성·복합성 피부에 추천하고, 씻고 난 뒤 당김 없이 산뜻하게 마무리됩니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.09 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 150 ml — 150 ml all-in-one gel cleanser format for daily and pre-care cleansing.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 150 ml — all-in-one gel pump cleanser for pre-treatment and daily cleansing",
+          "Recommended skin type: all skin types, including oily and combination skin",
+          "Key point: 150 ml all-in-one gel pump cleanser for pre-treatment and daily cleansing without tightness",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.09 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 150 ml — Formato gel limpiador todo en uno de 150 ml para limpieza diaria y previa.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 150 ml — gel limpiador todo en uno para limpieza previa y diaria",
+          "Tipo de piel recomendado: todo tipo de piel, incluidas la grasa y la mixta",
+          "Punto clave: gel limpiador todo en uno de 150 ml con dosificador para limpieza previa al tratamiento y diaria sin sensación de tirantez",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.09 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 150 ml — 데일리 및 관리 전 세안용 150 ml 올인원 젤 클렌저 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 150 ml — 관리 전 세안과 데일리 클렌징용 올인원 젤 클렌저",
+          "추천 피부타입: 모든 피부, 특히 지성·복합성 피부",
+          "핵심 포인트: 관리 전 세안과 데일리 세안에 두루 쓰는, 당김 없는 150 ml 올인원 젤 펌프 클렌저",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "With wet hands, pump an appropriate amount of All Gel Cleanser.",
+          "Roll over the face to melt away makeup and impurities.",
+          "Rinse thoroughly with lukewarm water.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Con las manos húmedas, bombee una cantidad adecuada de All Gel Cleanser.",
+          "Masajee el rostro para disolver el maquillaje y las impurezas.",
+          "Enjuague abundantemente con agua templada.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "젖은 손에 All Gel Cleanser를 적당량 펌핑합니다.",
+          "얼굴 전체에 부드럽게 롤링하며 메이크업과 노폐물을 녹여냅니다.",
+          "미온수로 깨끗이 헹궈냅니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2310,51 +2456,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.10 Beta Cleansing Foam",
     spec: "200 ml · Op.10 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.10 Beta Cleansing Foam is presented in a 200 ml format — 200 ml foaming cleanser format for gentle daily cleansing. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.10 Beta Cleansing Foam se presenta en formato de 200 ml — Formato espuma limpiadora de 200 ml para limpieza diaria suave. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.10 Beta Cleansing Foam — 200 ml 포맷의 콘셉트 제품입니다. 순한 데일리 클렌징을 위한 200 ml 폼 클렌저 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.10 Beta Cleansing Foam is a 200 ml foaming cleanser that cleanses thoroughly while keeping skin hydrated and comfortable. Recommended for all skin types, especially combination to oily skin, it suits daily morning and evening cleansing. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.10 Beta Cleansing Foam es una espuma limpiadora de 200 ml que limpia a fondo manteniendo la piel hidratada y cómoda. Recomendada para todo tipo de piel, especialmente mixta a grasa, es adecuada para la limpieza diaria de mañana y noche. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.10 Beta Cleansing Foam은 깨끗하게 씻어내면서도 피부를 촉촉하고 편안하게 남기는 200 ml 폼 클렌저입니다. 모든 피부에 적합하며 특히 복합성~지성 피부에 추천하고, 아침·저녁 데일리 세안에 잘 맞습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.10 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 200 ml — 200 ml foaming cleanser format for gentle daily cleansing.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 200 ml — daily foaming cleanser for gentle yet thorough cleansing",
+          "Recommended skin type: all skin types, especially combination to oily skin",
+          "Key point: 200 ml fine-foam cleanser that leaves skin clean, hydrated and comfortable",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.10 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 200 ml — Formato espuma limpiadora de 200 ml para limpieza diaria suave.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 200 ml — espuma limpiadora diaria para una limpieza suave y completa",
+          "Tipo de piel recomendado: todo tipo de piel, especialmente mixta a grasa",
+          "Punto clave: espuma limpiadora de 200 ml que deja la piel limpia, hidratada y cómoda",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.10 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 200 ml — 순한 데일리 클렌징을 위한 200 ml 폼 클렌저 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 200 ml — 순하고 깔끔한 데일리 폼 클렌저",
+          "추천 피부타입: 모든 피부, 특히 복합성~지성 피부",
+          "핵심 포인트: 깨끗하게 씻겨내면서도 피부를 촉촉하고 편안하게 남기는 200 ml 폼 클렌저",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "Wet the face, then dispense an appropriate amount of Beta Cleansing Foam into the palm.",
+          "Lather with a little water and massage gently over the face.",
+          "Rinse thoroughly with lukewarm water and follow with toner.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Humedezca el rostro y dispense una cantidad adecuada de Beta Cleansing Foam en la palma.",
+          "Haga espuma con un poco de agua y masajee suavemente el rostro.",
+          "Enjuague abundantemente con agua templada y continúe con tónico.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "얼굴을 적신 뒤 Beta Cleansing Foam을 적당량 손바닥에 덜어 냅니다.",
+          "소량의 물로 충분히 거품을 낸 뒤 얼굴에 부드럽게 마사지합니다.",
+          "미온수로 깨끗이 헹구고 토너로 이어갑니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2371,51 +2517,51 @@ const PRODUCT_DETAILS = {
     title: "ORGAN OPUS Op.11 Exosome Milkyway Mist",
     spec: "80 ml · Op.11 · Private-Label / Made-to-Order Concept",
     summary: {
-        en: "SANHO MEDICO's ORGAN OPUS (오르간 오퍼스) is a private-label, made-to-order aesthetic collection concept available for B2B ODM and pre-order. Op.11 Exosome Milkyway Mist is presented in a 80 ml format — 80 ml fine-mist format for quick hydration and finish. Final formulation, packaging, and specifications are confirmed with the buyer upon B2B inquiry; sample terms are shared on request.",
-        es: "ORGAN OPUS (오르간 오퍼스) de SANHO MEDICO es una colección estética de marca privada y fabricación bajo pedido, disponible para ODM B2B y preventa. Op.11 Exosome Milkyway Mist se presenta en formato de 80 ml — Formato bruma fina de 80 ml para hidratación rápida y acabado. La formulación final, el empaque y las especificaciones se confirman con el comprador al consultar en B2B; las condiciones de muestra se comparten bajo solicitud.",
-        ko: "산호메디코의 ORGAN OPUS(오르간 오퍼스)는 주문 생산·프라이빗 라벨 에스테틱 컬렉션 콘셉트로, 해외 B2B ODM 및 사전 예약 생산(pre-order)에 대응합니다. Op.11 Exosome Milkyway Mist — 80 ml 포맷의 콘셉트 제품입니다. 간편한 수분 공급과 마무리를 위한 80 ml 미스트 포맷. 최종 처방·포장·상세 규격은 B2B 문의 시 바이어와 확정하며, 샘플 조건은 요청 시 안내합니다."
+        en: "ORGAN OPUS Op.11 Exosome Milkyway Mist is an 80 ml fine-spray milky mist for quick hydration and a radiant finish. Recommended for all skin types, especially dry skin needing a quick moisture boost, it is used before or after professional skincare sessions and any time during the day. ORGAN OPUS is a SANHO MEDICO private-label, made-to-order concept; final formula, packaging and specifications are confirmed with the buyer. MOQ & lead time confirmed per order.",
+        es: "ORGAN OPUS Op.11 Exosome Milkyway Mist es una bruma lechosa de 80 ml de spray fino para hidratación rápida y un acabado luminoso. Recomendada para todo tipo de piel, especialmente piel seca que necesita un impulso de hidratación rápido, se usa antes o después de las sesiones de cuidado profesional y en cualquier momento del día. ORGAN OPUS es un concepto de marca privada y fabricación bajo pedido de SANHO MEDICO; la fórmula final, el empaque y las especificaciones se confirman con el comprador. MOQ y plazo a confirmar según pedido.",
+        ko: "ORGAN OPUS Op.11 Exosome Milkyway Mist는 관리 전후 간편하게 수분을 채우고 윤기 있는 마무리를 주는 80 ml 미세 분사 밀키 미스트입니다. 모든 피부에 적합하며 특히 빠른 수분 보충이 필요한 건조한 피부에 추천하고, 전문 스킨케어 전후는 물론 하루 중에도 수시로 사용할 수 있습니다. ORGAN OPUS는 산호메디코의 주문 생산·프라이빗 라벨 콘셉트로, 최종 처방·포장·상세 규격은 바이어와 확정합니다. 최소 주문 수량·납기는 주문별 협의입니다."
       },
     highlights: {
       en: [
           "Collection: ORGAN OPUS (오르간 오퍼스) · Op.11 — SANHO MEDICO private-label / made-to-order concept",
-          "Concept format: 80 ml — 80 ml fine-mist format for quick hydration and finish.",
-          "Supply model: B2B only · ODM / private label / pre-order",
-          "Final formula, label artwork, packing, and specifications are confirmed with the buyer upon B2B inquiry (sample terms shared on request)",
-          "No unverified ppm figures, clinical results, certifications, or fixed pricing are claimed for this concept"
+          "Format: 80 ml — fine-spray milky mist for quick hydration and finish",
+          "Recommended skin type: all skin types, especially dry skin needing a quick moisture boost",
+          "Key point: 80 ml fine-spray milky mist for quick hydration and a radiant finish before or after care",
+          "MOQ & lead time confirmed per order"
         ],
       es: [
           "Colección: ORGAN OPUS (오르간 오퍼스) · Op.11 — concepto de marca privada / fabricación bajo pedido de SANHO MEDICO",
-          "Formato del concepto: 80 ml — Formato bruma fina de 80 ml para hidratación rápida y acabado.",
-          "Modelo de suministro: solo B2B · ODM / marca privada / preventa",
-          "Fórmula final, arte de etiqueta, empaque y especificaciones se confirman con el comprador al consultar en B2B (condiciones de muestra bajo solicitud)",
-          "No se declaran cifras ppm no verificadas, resultados clínicos, certificaciones ni precios fijos para este concepto"
+          "Formato: 80 ml — bruma lechosa de spray fino para hidratación y acabado rápidos",
+          "Tipo de piel recomendado: todo tipo de piel, especialmente piel seca que necesita un impulso de hidratación rápido",
+          "Punto clave: bruma lechosa de 80 ml de spray fino para hidratación rápida y un acabado luminoso antes o después del cuidado",
+          "MOQ y plazo a confirmar según pedido"
         ],
       ko: [
           "컬렉션: ORGAN OPUS(오르간 오퍼스) · Op.11 — 산호메디코 주문 생산·프라이빗 라벨 콘셉트",
-          "콘셉트 규격: 80 ml — 간편한 수분 공급과 마무리를 위한 80 ml 미스트 포맷.",
-          "공급 방식: 해외 B2B 전용 · ODM / 프라이빗 라벨 / 사전 예약 생산",
-          "최종 처방·라벨 디자인·포장·상세 규격은 B2B 문의 시 바이어와 확정(샘플 조건은 요청 시 안내)",
-          "본 콘셉트에 대해 검증되지 않은 ppm 수치·임상 결과·인증·고정 가격은 표기하지 않습니다"
+          "규격: 80 ml — 간편한 수분 공급과 마무리를 위한 미세 분사 밀키 미스트",
+          "추천 피부타입: 모든 피부, 특히 빠른 수분 보충이 필요한 건조한 피부",
+          "핵심 포인트: 관리 전후 간편하게 수분을 채우고 윤기 있는 마무리를 주는 80 ml 미세 분사 밀키 미스트",
+          "최소 주문 수량·납기는 주문별 협의"
         ]
     },
     protocol: {
       en: [
-          "This is a made-to-order concept: usage directions are finalized with the buyer's label and formulation during ODM development.",
-          "Positioned for professional aesthetic clinics and clinic retail channels.",
-          "Once the private-label specification is approved, follow the final product label directions.",
-          "Contact SANHO MEDICO for development timeline, specification sheet, and sample terms."
+          "Shake lightly, close the eyes and spray Milkyway Mist evenly over the face from about 20 cm away.",
+          "Pat gently until absorbed.",
+          "Use before makeup, after care or whenever the skin feels dry.",
+          "Final directions follow the approved private-label product label."
         ],
       es: [
-          "Este es un concepto bajo pedido: las indicaciones de uso se finalizan con la etiqueta y formulación del comprador durante el desarrollo ODM.",
-          "Orientado a clínicas estéticas profesionales y canales de venta de clínica.",
-          "Una vez aprobada la especificación de marca privada, siga las indicaciones de la etiqueta final.",
-          "Contacte a SANHO MEDICO para plazos de desarrollo, ficha técnica y condiciones de muestra."
+          "Agite ligeramente, cierre los ojos y aplique Milkyway Mist de forma uniforme sobre el rostro a unos 20 cm de distancia.",
+          "Presione suavemente hasta absorber.",
+          "Use antes del maquillaje, después del cuidado o cuando la piel sienta sequedad.",
+          "Las indicaciones finales siguen la etiqueta del producto aprobada."
         ],
       ko: [
-          "주문 생산 콘셉트로, ODM 개발 과정에서 바이어의 라벨·처방에 맞춰 사용 방법을 최종 확정합니다.",
-          "전문 에스테틱 클리닉 및 클리닉 리테일 채널을 위한 포지셔닝입니다.",
-          "프라이빗 라벨 규격 승인 후에는 최종 제품 라벨의 안내에 따라 사용합니다.",
-          "개발 일정·제품 사양서·샘플 조건은 산호메디코로 문의해 주세요."
+          "가볍게 흔들어 눈을 감고 약 20 cm 거리에서 얼굴 전체에 Milkyway Mist를 고르게 분사합니다.",
+          "가볍게 두드려 흡수시킵니다.",
+          "메이크업 전, 관리 후, 또는 피부가 건조하게 느껴질 때 수시로 사용합니다.",
+          "최종 사용 방법은 승인된 프라이빗 라벨 제품 표기를 따릅니다."
         ]
     },
     note: {
@@ -2527,15 +2673,60 @@ function closeDetail() {
 }
 
 document.getElementById("detailBackBtn").addEventListener("click", closeDetail);
+let videoModalDetail = null;
+function openVideo(card) {
+  if (!card) return;
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("videoModalPlayer");
+  const titleEl = card.querySelector(".video-title");
+  const modalTitle = document.getElementById("videoModalTitle");
+  if (modalTitle) modalTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
+  player.src = card.dataset.videoSrc || "";
+  player.poster = card.dataset.videoPoster || "";
+  videoModalDetail = card.dataset.detail || null;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const p = player.play();
+  if (p && p.catch) p.catch(() => {});
+}
+function closeVideo() {
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("videoModalPlayer");
+  if (!modal || !modal.classList.contains("open")) return;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+document.getElementById("videoModalClose").addEventListener("click", closeVideo);
+document.getElementById("videoModal").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeVideo(); });
+document.getElementById("videoModalSpecs").addEventListener("click", () => {
+  const pid = videoModalDetail;
+  closeVideo();
+  if (pid) openDetail(pid);
+});
 document.addEventListener("click", (e) => {
-  if (e.target.closest(".card-cta") || e.target.closest(".video-link")) return;
+  if (e.target.closest(".card-cta")) return;
+  const playEl = e.target.closest("[data-play]");
+  if (playEl) {
+    e.preventDefault();
+    openVideo(playEl.closest(".video-card"));
+    return;
+  }
+  if (e.target.closest(".video-thumb")) {
+    openVideo(e.target.closest(".video-card"));
+    return;
+  }
   const trigger = e.target.closest("[data-detail]");
   if (trigger) {
     openDetail(trigger.dataset.detail);
   }
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeDetail();
+  if (e.key === "Escape") { closeVideo(); closeDetail(); }
 });
 </script>
 
