@@ -1721,7 +1721,6 @@ const PRODUCT_DETAILS = {
     inquire: "Matrigen Thermo Maximo R.F. Creme (800ml)",
     img: "img/matrigen.jpg",
     gif: "img/matrigen-rf-reel.gif",
-    ig: "https://www.instagram.com/sanhomedico/reel/DhbjZD2AVJD/",
     badge: { en: "B2B Export Line", es: "Línea de Exportación", ko: "수출 라인" },
     title: "Matrigen Thermo Maximo R.F. Creme",
     spec: "800 ml · Professional RF & Massage Base Cream",
@@ -1751,7 +1750,6 @@ const PRODUCT_DETAILS = {
     inquire: "Cell line PRO CARBON Remover Cream (80ml)",
     img: "img/carbon.jpg",
     gif: "img/carbon-peel-reel.gif",
-    ig: "https://www.instagram.com/sanhomedico/reel/Dhbl_Wbg8ec/",
     badge: { en: "Nd:YAG Laser Base", es: "Base Láser Nd:YAG", ko: "Nd:YAG 레이저 베이스" },
     title: "Cell line PRO CARBON Remover Cream",
     spec: "80 ml · Charcoal & Bentonite Clay Carbon Peel Base",
@@ -1781,7 +1779,6 @@ const PRODUCT_DETAILS = {
     inquire: "Venustem Cell Elixir Ampoule (6ml × 5)",
     img: "img/venustem.jpg",
     gif: "img/venustem-reel.gif",
-    ig: "https://www.instagram.com/sanhomedico/reel/Dhbx_E3g4BW/",
     badge: { en: "Plant Callus · Human-Free", es: "Origen Vegetal", ko: "식물성 캘러스 · 인체유래 무첨가" },
     title: "Venustem Cell Elixir Ampoule",
     spec: "6 ml × 5 Vials / Box · Plant Callus Culture Ampoule",
@@ -1811,7 +1808,6 @@ const PRODUCT_DETAILS = {
     inquire: "SANHO MEDICO Vital Stem Cell Repair Ampoule (30ml)",
     img: "img/vital.jpg?v=20270101sm",
     gif: "img/vital-ampoule-reel.gif",
-    ig: "https://www.instagram.com/sanhomedico/reel/DhbyaaLAuOJ/",
     badge: { en: "Check Local Regulation", es: "Verificar Regulación", ko: "국가별 규제 확인 필수" },
     title: "SANHO MEDICO Vital Stem Cell Repair Ampoule",
     spec: "30 ml · Functional Cosmetic Ampoule (Korea)",
@@ -2613,14 +2609,12 @@ function openDetail(pid) {
           <video src="${d.mp4}" poster="${d.img}" controls playsinline preload="metadata"></video>
           <div class="detail-video-cap">
             <span>${lblVideo}</span>
-            ${d.ig ? `<a href="${d.ig}" target="_blank" rel="noopener">Instagram HD →</a>` : ""}
           </div>
         </div>` : (d.gif ? `
         <div class="detail-video-box">
           <img src="${d.gif}" alt="${d.title} demo video">
           <div class="detail-video-cap">
             <span>${lblVideo}</span>
-            ${d.ig ? `<a href="${d.ig}" target="_blank" rel="noopener">Instagram HD →</a>` : ""}
           </div>
         </div>` : ""))}
       </div>
